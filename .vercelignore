@@ -1,0 +1,6 @@
+# Backend, admin dashboard, docs and source assets are not part of the static Vercel frontend.
+# The admin dashboard is served by the Express backend at /admin.
+server
+admin
+templates
+README.md

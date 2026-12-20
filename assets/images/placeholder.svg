@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="FOLD Studio project preview placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171514"/>
+      <stop offset="1" stop-color="#3a0705"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <circle cx="600" cy="400" r="128" fill="none" stroke="#f5f2ef" stroke-opacity=".22" stroke-width="2"/>
+  <text x="600" y="425" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-4" fill="#f5f2ef">FOLD</text>
+  <text x="600" y="600" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="4" fill="#f5f2ef" fill-opacity=".6">WEB DESIGN &amp; DEVELOPMENT</text>
+</svg>

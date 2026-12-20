@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>FOLD® — Admin Dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Login -->
+    <section class="login" id="loginView" hidden>
+      <div class="login__card">
+        <div class="brand brand--login">
+          <span class="brand__mark">F</span>
+          <div><strong>FOLD<sup>®</sup></strong><span>Studio Admin</span></div>
+        </div>
+        <h1>Welcome back.</h1>
+        <p class="muted">Sign in to manage enquiries, portfolio, services and testimonials.</p>
+        <form id="loginForm" novalidate>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="admin@fold.studio">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••">
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="btn btn--primary btn--block" id="loginSubmit" type="submit">Sign in</button>
+        </form>
+        <p class="login__foot"><a href="/" target="_blank" rel="noopener">View website ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <div class="shell" id="dashboardView" hidden>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand__mark">F</span>
+          <div><strong>FOLD<sup>®</sup></strong><span>Studio Admin</span></div>
+        </div>
+        <nav class="nav" aria-label="Admin navigation">
+          <button type="button" class="nav__item is-active" data-view="overview"><span>01</span> Overview</button>
+          <button type="button" class="nav__item" data-view="enquiries"><span>02</span> Enquiries</button>
+          <button type="button" class="nav__item" data-view="projects"><span>03</span> Projects</button>
+          <button type="button" class="nav__item" data-view="services"><span>04</span> Services</button>
+          <button type="button" class="nav__item" data-view="testimonials"><span>05</span> Testimonials</button>
+        </nav>
+        <div class="sidebar__foot">
+          <a class="side-link" href="/" target="_blank" rel="noopener">View website ↗</a>
+          <button type="button" class="side-link" id="logoutBtn">Log out</button>
+        </div>
+      </aside>
+      <div class="sidebar__scrim" id="sidebarScrim"></div>
+
+      <main class="main">
+        <header class="topbar">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+          <div>
+            <p class="eyebrow">FOLD Studio — Control Room</p>
+            <h1 id="pageTitle">Overview</h1>
+          </div>
+          <div class="topbar__right" id="adminWho"></div>
+        </header>
+
+        <!-- Overview -->
+        <section class="view" id="view-overview">
+          <div class="stats" id="statsGrid"></div>
+          <div class="panel">
+            <div class="panel__head">
+              <div><h2>Recent enquiries</h2><p class="muted">The latest project requests from the website.</p></div>
+              <button type="button" class="btn btn--ghost" data-goto="enquiries">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Name</th><th>Service</th><th>Budget</th><th>Status</th><th>Received</th><th></th></tr></thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Enquiries -->
+        <section class="view" id="view-enquiries" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <div><h2>All enquiries</h2><p class="muted">Search, filter and manage every project request.</p></div>
+            </div>
+            <form class="toolbar" id="enquiryFilters">
+              <input type="search" id="enquirySearch" placeholder="Search name, email, company, message…" aria-label="Search enquiries">
+              <select id="enquiryStatus" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="new">New</option>
+                <option value="pending">Pending</option>
+                <option value="contacted">Contacted</option>
+                <option value="completed">Completed</option>
+              </select>
+              <button type="submit" class="btn btn--primary">Filter</button>
+              <button type="button" class="btn btn--ghost" id="enquiryReset">Reset</button>
+            </form>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Status</th><th>Received</th><th></th></tr></thead>
+                <tbody id="enquiriesBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="enquiryPagination"></div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="view" id="view-projects" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <div><h2>Portfolio projects</h2><p class="muted">Shown in the Selected Work grid and case-study modal.</p></div>
+              <button type="button" class="btn btn--primary" data-action="new-project">+ New project</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Project</th><th>Category</th><th>Order</th><th>Visibility</th><th></th></tr></thead>
+                <tbody id="projectsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services -->
+        <section class="view" id="view-services" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <div><h2>Services</h2><p class="muted">Powers the interactive services list, captions and enquiry dropdown.</p></div>
+              <button type="button" class="btn btn--primary" data-action="new-service">+ New service</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Service</th><th>Description</th><th>Order</th><th>Status</th><th></th></tr></thead>
+                <tbody id="servicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="view" id="view-testimonials" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <div><h2>Client testimonials</h2><p class="muted">Shown in the testimonial slider on the website.</p></div>
+              <button type="button" class="btn btn--primary" data-action="new-testimonial">+ New testimonial</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Client</th><th>Feedback</th><th>Rating</th><th>Order</th><th>Status</th><th></th></tr></thead>
+                <tbody id="testimonialsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal__head">
+          <h2 id="modalTitle"></h2>
+          <button type="button" class="modal__close" data-modal-close aria-label="Close dialog">×</button>
+        </header>
+        <div class="modal__body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

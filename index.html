@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOLD® — Web Design &amp; Development Studio</title>
+  <meta name="description" content="FOLD is an independent web design and development studio building fast, beautiful websites, e-commerce stores and digital experiences that turn attention into growth.">
+  <meta name="theme-color" content="#0a0908">
+  <meta property="og:title" content="FOLD® — Where design becomes growth">
+  <meta property="og:description" content="We design and build websites that move business forward. Strategy, UI/UX, Shopify, WordPress and full-stack development under one roof.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterTight-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.line__text{transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important}.about__sticky{position:relative!important;height:auto!important;min-height:100vh}.about__panel{position:relative!important;width:100%!important;height:auto!important;transform:none!important;opacity:1!important;left:0;padding:6rem 1rem}.about__visual{display:none}.about__headline{display:none}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
+</head>
+<body class="is-loading">
+
+  <!-- SVG sprite -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="f-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#dcdcdc"/><stop offset="1" stop-color="#8b8b8b"/>
+      </linearGradient>
+      <linearGradient id="f-metal-dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8b8b8b"/><stop offset="1" stop-color="#3a3a3a"/>
+      </linearGradient>
+    </defs>
+    <symbol id="f-mark" viewBox="0 0 140 132">
+      <path d="M112 14 133 28 133 45 112 32Z" fill="url(#f-metal-dark)"/>
+      <path d="M54 39 71 49 71 113 54 124Z" fill="url(#f-metal-dark)"/>
+      <path d="M100 57 118 67 118 85 100 76Z" fill="url(#f-metal-dark)"/>
+      <path d="M18 24 112 14 102 37 34 45Z" fill="url(#f-metal)"/>
+      <path d="M34 45 54 39 54 124 34 130Z" fill="url(#f-metal)"/>
+      <path d="M54 60 100 55 90 76 54 80Z" fill="url(#f-metal)"/>
+      <path d="M18 24 112 14 108 21 22 31Z" fill="#fff" opacity=".62"/>
+      <path d="M54 60 100 55 98 60 54 65Z" fill="#fff" opacity=".42"/>
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 12 12">
+      <path d="M1.2 10.8 10.8 1.2M3.2 1.2h7.6v7.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="star4" viewBox="0 0 24 24">
+      <path d="M12 0c.55 6.9 5.1 11.45 12 12-6.9.55-11.45 5.1-12 12-.55-6.9-5.1-11.45-12-12C6.9 11.45 11.45 6.9 12 0Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark"><use href="#f-mark"/></svg>
+      <div class="preloader__word">FOLD<sup>®</sup></div>
+      <div class="preloader__bar"><span id="loaderBar"></span></div>
+      <div class="preloader__meta"><span>WEB DESIGN &amp; DEVELOPMENT</span><span id="loaderCount">00</span></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+  <!-- Fixed desktop navigation -->
+  <aside class="side-nav is-collapsed" id="sideNav" aria-label="Quick navigation">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMini" aria-label="Open quick navigation" data-cursor="INDEX">
+      <span class="nav-toggle__bracket">[ <span id="navToggleSign">+</span> ]</span><span class="nav-toggle__label">NAVIGATION</span>
+    </button>
+    <ol class="nav-mini" id="navMini">
+      <li><a href="#intro"><sup>01</sup>Introduction</a></li>
+      <li><a href="#about"><sup>02</sup>About</a></li>
+      <li><a href="#work"><sup>03</sup>Selected work</a></li>
+      <li><a href="#services"><sup>04</sup>Services</a></li>
+      <li><a href="#process"><sup>05</sup>Process</a></li>
+      <li><a href="#testimonials"><sup>06</sup>Clients</a></li>
+      <li><a href="#contact"><sup>07</sup>Contact</a></li>
+    </ol>
+  </aside>
+  <a class="fixed-cta" href="#contact" data-cursor="LET'S TALK">LET'S DISCUSS <svg><use href="#arrow-ne"/></svg></a>
+
+  <!-- Mobile header & menu -->
+  <header class="mobile-header">
+    <a class="mobile-header__brand" href="#intro" aria-label="FOLD home">FOLD<sup>®</sup></a>
+    <button class="mobile-header__menu" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">MENU <span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__top">
+      <span class="label">FOLD® — MENU</span>
+      <button class="mobile-menu__close" id="mobileMenuClose" type="button">CLOSE <span>×</span></button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <a href="#intro"><sup>01</sup>Introduction</a>
+      <a href="#about"><sup>02</sup>About</a>
+      <a href="#work"><sup>03</sup>Selected work</a>
+      <a href="#services"><sup>04</sup>Services</a>
+      <a href="#process"><sup>05</sup>Process</a>
+      <a href="#testimonials"><sup>06</sup>Clients</a>
+      <a href="#contact"><sup>07</sup>Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <div><span class="label">NEW BUSINESS</span><a href="mailto:hello@fold.studio">hello@fold.studio</a></div>
+      <div><span class="label">FOLLOW</span><a href="#" rel="noopener">Instagram</a> <a href="#" rel="noopener">LinkedIn</a> <a href="#" rel="noopener">Dribbble</a></div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="intro" data-nav="dark">
+      <div class="hero__media" aria-hidden="true">
+        <img src="assets/images/hero.webp" alt="" width="2200" height="1238" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow line"><span class="line__text">Independent web design &amp; development studio — since 2019</span></p>
+        <h1 class="hero__title" aria-label="FOLD — where design becomes growth">
+          <span class="line"><span class="line__text">FOLD — WHERE DESIGN</span></span>
+          <span class="line"><span class="line__text">BECOMES GROWTH.</span></span>
+        </h1>
+        <div class="hero__sub line">
+          <p class="line__text">Strategy, design and engineering for brands that refuse to blend in.</p>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-ring"><svg viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span>
+        <span class="hero__scroll-label">SCROLL TO EXPLORE</span>
+      </div>
+
+      <div class="hero__logo" aria-hidden="true">
+        <svg><use href="#f-mark"/></svg>
+      </div>
+
+      <aside class="hero__card" aria-label="Full-cycle web development services">
+        <div class="hero__card-top">
+          <p class="serif">Full-cycle web <br>development services</p>
+          <svg class="hero__card-mark" aria-hidden="true"><use href="#f-mark"/></svg>
+        </div>
+        <ul class="hero__card-list">
+          <li><a href="#services" data-service-jump="0"><span>Design</span><svg><use href="#arrow-ne"/></svg></a></li>
+          <li><a href="#services" data-service-jump="8"><span>UI/UX</span><svg><use href="#arrow-ne"/></svg></a></li>
+          <li><a href="#services" data-service-jump="1"><span>Develop</span><svg><use href="#arrow-ne"/></svg></a></li>
+          <li><a href="#services" data-service-jump="3"><span>Shopify</span><svg><use href="#arrow-ne"/></svg></a></li>
+          <li><a href="#services" data-service-jump="4"><span>WordPress</span><svg><use href="#arrow-ne"/></svg></a></li>
+        </ul>
+      </aside>
+
+      <div class="hero__curtain" aria-hidden="true">
+        <figure class="hero__curtain-main"><img src="assets/images/about-main.webp" alt="" width="1500" height="1125"></figure>
+        <figure class="hero__curtain-detail"><img src="assets/images/about-detail.webp" alt="" width="1000" height="750"></figure>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT (red scroll experience) ================= -->
+    <section class="about" id="about" data-nav="light" aria-labelledby="aboutTitle">
+      <div class="about__sticky">
+        <div class="about__visual" aria-hidden="true">
+          <figure class="about__img about__img--main" data-about-imgmain>
+            <img src="assets/images/about-main.webp" alt="Top-down view of a workspace with desktop, laptop and mobile website layouts" width="1500" height="1125">
+          </figure>
+          <figure class="about__img about__img--detail" data-about-imgdetail>
+            <img src="assets/images/about-detail.webp" alt="Designer sketching website wireframes on a tablet" width="1000" height="750" loading="lazy">
+            <img src="assets/images/studio-1.webp" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
+            <img src="assets/images/studio-2.webp" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
+          </figure>
+        </div>
+
+        <div class="about__split" aria-hidden="true">
+          <div class="about__split-left">
+            <span>WE DESIGN &amp;</span>
+            <span>BUILD WEBSITES</span>
+            <span>THAT TURN</span>
+          </div>
+          <div class="about__split-right">
+            <span>ATTENTION INTO</span>
+            <span>MEASURABLE</span>
+            <span><em>GROWTH.</em></span>
+          </div>
+        </div>
+        <h2 class="sr-only" id="aboutTitle">We design and build websites that turn attention into measurable growth.</h2>
+
+        <div class="about__panel" data-about-panel>
+          <div class="about__panel-inner">
+            <div class="about__panel-meta">
+              <span class="label">ABOUT FOLD — EST. 2019</span>
+              <span class="label">[ 02 / 07 ]</span>
+            </div>
+            <div class="about__panel-mobile-title" aria-hidden="true">
+              <span>WE DESIGN &amp; BUILD</span><span>WEBSITES THAT TURN</span><span>ATTENTION INTO</span><span><em>GROWTH.</em></span>
+            </div>
+            <p class="about__statement serif">We’re an independent digital studio for ambitious brands. We turn complex ideas into fast, beautiful websites that earn attention — and turn it into <em>growth.</em></p>
+            <p class="about__body">Strategy, UI/UX design and full-stack development live under one roof. That means fewer hand-offs, sharper thinking and a finished product that performs as well as it looks — on every screen, in every market.</p>
+            <div class="about__panel-cta">
+              <a class="btn btn--dark" href="#services"><span>Explore our services</span><svg><use href="#arrow-ne"/></svg></a>
+              <span class="label">DESIGN · DEVELOPMENT · GROWTH</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__caption" aria-hidden="true">
+          <span class="label">FOLD® / DIGITAL STUDIO</span>
+          <span class="label">[ EST. 2019 — WORKING WORLDWIDE ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO CREDENTIALS ================= -->
+    <section class="studio" id="studio" aria-labelledby="studioTitle">
+      <div class="studio__intro">
+        <p class="section-kicker" data-reveal>[ THE STUDIO ]</p>
+        <h2 class="studio__statement serif" id="studioTitle" data-split>
+          A senior team of designers, writers and engineers — building websites with the <em>care of a craft studio</em> and the rigour of a product team.
+        </h2>
+      </div>
+
+      <div class="studio__grid">
+        <figure class="studio__figure studio__figure--tall" data-parallax-wrap>
+          <div class="studio__clip"><img src="assets/images/studio-1.webp" alt="FOLD designers and engineers collaborating around a desk in the studio" width="1400" height="1050" loading="lazy" data-parallax="0.08"></div>
+          <figcaption class="label">01 — THE STUDIO, AHMEDABAD</figcaption>
+        </figure>
+        <figure class="studio__figure studio__figure--wide" data-parallax-wrap>
+          <div class="studio__clip"><img src="assets/images/studio-2.webp" alt="Two developers reviewing code and a website build on studio monitors" width="1400" height="1050" loading="lazy" data-parallax="-0.07"></div>
+          <figcaption class="label">02 — DESIGN &amp; ENGINEERING, SIDE BY SIDE</figcaption>
+        </figure>
+
+        <div class="studio__proof">
+          <p class="studio__proof-note" data-reveal>No account managers playing telephone. No junior teams learning on your budget. Just the people doing the work, close to the work.</p>
+          <dl class="studio__proof-list">
+            <div class="studio__proof-item" data-reveal>
+              <dt class="serif">10+ years</dt>
+              <dd>Senior designers and engineers with deep digital product experience across three continents.</dd>
+            </div>
+            <div class="studio__proof-item" data-reveal>
+              <dt class="serif">120+ launches</dt>
+              <dd>Websites and stores shipped for retail, SaaS, hospitality and fintech brands.</dd>
+            </div>
+            <div class="studio__proof-item" data-reveal>
+              <dt class="serif">4.9 / 5</dt>
+              <dd>Average client rating across 60+ reviewed engagements — and 92% who come back.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IMPACT STATS ================= -->
+    <section class="impact" id="impact" data-nav="light" aria-label="FOLD in numbers">
+      <div class="impact__sticky">
+        <div class="impact__bg" aria-hidden="true"><img src="assets/images/about-main.webp" alt="" width="1500" height="1125" loading="lazy"></div>
+        <div class="impact__shade" aria-hidden="true"></div>
+        <div class="impact__grain" aria-hidden="true"></div>
+
+        <div class="impact__track" data-impact-track>
+          <div class="impact__slide">
+            <div class="impact__cell"><strong class="impact__num">120<sup>+</sup></strong><p class="impact__label">Websites designed, built and launched since 2019</p></div>
+            <div class="impact__cell"><strong class="impact__num">42<sup>%</sup></strong><p class="impact__label">Average lift in qualified leads after a FOLD redesign</p></div>
+            <div class="impact__cell"><strong class="impact__num">4.9<sup>/5</sup></strong><p class="impact__label">Average client satisfaction across 60+ reviewed projects</p></div>
+          </div>
+          <div class="impact__slide">
+            <div class="impact__cell"><strong class="impact__num">10</strong><p class="impact__label">Industries served — from luxury retail to B2B SaaS</p></div>
+            <div class="impact__cell"><strong class="impact__num">99.9<sup>%</sup></strong><p class="impact__label">Uptime target on every site we host and maintain</p></div>
+            <div class="impact__cell"><strong class="impact__num">24<sup>/7</sup></strong><p class="impact__label">Monitoring, care and support after launch day</p></div>
+          </div>
+        </div>
+
+        <p class="impact__copy" data-reveal>
+          We started FOLD in 2019 with a simple belief: a website should be the hardest-working member of your team. Six years on, our work spans five continents — and every project still starts with a real conversation about your business, not a template.
+        </p>
+        <div class="impact__index" aria-hidden="true"><span>SCROLL</span><i></i><span>METRICS</span></div>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK ================= -->
+    <section class="work" id="work" data-nav="light" aria-labelledby="workTitle">
+      <div class="work__preview" aria-hidden="true"><img src="assets/images/work-aurelia.webp" alt="" width="1200" height="900" loading="lazy"></div>
+      <div class="work__head">
+        <p class="label" data-reveal>[ FEATURED PROJECTS ]</p>
+        <p class="label" data-reveal>SELECTED WORK — 2024 / 2026</p>
+        <p class="label" data-reveal>( 001 — 008 )</p>
+      </div>
+
+      <div class="work__grid">
+        <button class="case" type="button" data-project="aurelia" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-aurelia.webp" alt="Aurelia Atelier luxury fashion e-commerce website mockup" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">001</span><span class="case__name">AURELIA</span><span class="case__tag">FASHION / SHOPIFY</span></div>
+        </button>
+        <button class="case" type="button" data-project="northline" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-northline.webp" alt="Northline SaaS analytics dashboard website mockup" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">002</span><span class="case__name">NORTHLINE</span><span class="case__tag">SAAS / PRODUCT SITE</span></div>
+        </button>
+        <button class="case" type="button" data-project="oakhouse" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-oakhouse.webp" alt="Oakhouse boutique hotel website mockup with direct booking bar" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">003</span><span class="case__name">OAKHOUSE</span><span class="case__tag">HOSPITALITY / DIRECT BOOKING</span></div>
+        </button>
+        <button class="case" type="button" data-project="kanso" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-kanso.webp" alt="Kanso homeware e-commerce website mockup" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">004</span><span class="case__name">KANSO</span><span class="case__tag">HOME / E-COMMERCE</span></div>
+        </button>
+
+        <div class="work__title" data-reveal>
+          <h2 id="workTitle"><span class="line"><span class="line__text">SELECTED <em class="serif">WORK</em></span></span></h2>
+        </div>
+
+        <button class="case" type="button" data-project="atlas" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-atlas.webp" alt="Atlas Architecture studio portfolio website mockup in monochrome" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">005</span><span class="case__name">ATLAS</span><span class="case__tag">ARCHITECTURE / PORTFOLIO</span></div>
+        </button>
+        <button class="case" type="button" data-project="pulse" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-pulse.webp" alt="Pulse fitness membership website and mobile app UI mockup" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">006</span><span class="case__name">PULSE</span><span class="case__tag">FITNESS / WEBSITE + APP</span></div>
+        </button>
+        <button class="case" type="button" data-project="juniper" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-juniper.webp" alt="Juniper Coffee Roasters e-commerce storefront mockup" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">007</span><span class="case__name">JUNIPER</span><span class="case__tag">COFFEE / SUBSCRIPTION</span></div>
+        </button>
+        <button class="case" type="button" data-project="ember" data-cursor="VIEW" data-reveal="fade">
+          <figure class="case__img"><img src="assets/images/work-ember.webp" alt="Ember logistics platform landing page mockup in dark amber interface" width="1200" height="900" loading="lazy"><span class="case__view">VIEW CASE <svg><use href="#arrow-ne"/></svg></span></figure>
+          <div class="case__meta"><span class="case__num">008</span><span class="case__name">EMBER</span><span class="case__tag">LOGISTICS / ENTERPRISE</span></div>
+        </button>
+      </div>
+
+      <div class="work__foot">
+        <p class="serif" data-reveal>Your brand could be next on this wall.</p>
+        <a class="btn btn--outline" href="#contact" data-reveal><span>Start a project</span><svg><use href="#arrow-ne"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="services__bar">
+        <span class="label">Our Services</span>
+        <span class="label">Strategy · Design · Development</span>
+        <span class="label">( 10 disciplines — one partner )</span>
+      </div>
+
+      <div class="services__layout">
+        <div class="services__left">
+          <div class="services__intro">
+            <p class="section-kicker" data-reveal>[ WHAT WE DO ]</p>
+            <h2 class="services__title serif" id="servicesTitle" data-split>Everything your next website needs, <em>under one roof.</em></h2>
+            <p class="services__hint" data-reveal><span class="services__hint-dot"></span> Hover or tap a service to preview</p>
+          </div>
+
+          <ul class="service-list" id="serviceList">
+            <li class="service-item is-active">
+              <button type="button" class="service-row" aria-pressed="true" data-img="assets/images/service-web.webp" data-alt="Responsive website mockups on desktop, tablet and mobile screens" data-caption="Bespoke front-ends — fast, accessible and built to scale with your business.">
+                <span class="service-row__num">01</span><span class="service-row__name">Custom website<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/about-main.webp" data-alt="Top-down workspace with desktop, laptop and mobile website layouts" data-caption="Clarity-first business sites that make your value obvious in five seconds.">
+                <span class="service-row__num">02</span><span class="service-row__name">Business website<br><em>design</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/service-ecommerce.webp" data-alt="E-commerce website interface shown across devices" data-caption="Storefronts engineered to turn browsers into repeat buyers.">
+                <span class="service-row__num">03</span><span class="service-row__name">E-commerce website<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/work-juniper.webp" data-alt="Juniper coffee Shopify storefront design mockup" data-caption="Conversion-ready Shopify builds tailored to your brand and growth plan.">
+                <span class="service-row__num">04</span><span class="service-row__name">Shopify store<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/about-detail.webp" data-alt="Designer sketching wireframes and page structures on a tablet" data-caption="Flexible WordPress builds your team can actually update without calling us.">
+                <span class="service-row__num">05</span><span class="service-row__name">WordPress<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/service-code.webp" data-alt="Close-up of application code on a developer's monitor" data-caption="APIs, integrations and headless architectures that simply work together.">
+                <span class="service-row__num">06</span><span class="service-row__name">Full-stack web<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/service-uiux.webp" data-alt="Designer drawing interface wireframes by hand" data-caption="Interfaces shaped by research, tested with real users and refined until they feel obvious.">
+                <span class="service-row__num">07</span><span class="service-row__name">UI / UX<br><em>design</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/work-kanso.webp" data-alt="Kanso minimal e-commerce redesign mockup" data-caption="A sharper, faster site — without throwing away what already works.">
+                <span class="service-row__num">08</span><span class="service-row__name">Website redesign &amp;<br><em>optimization</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/work-pulse.webp" data-alt="Pulse high-converting campaign landing page mockup" data-caption="Focused single-page experiences built around one action: conversion.">
+                <span class="service-row__num">09</span><span class="service-row__name">Landing page<br><em>development</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+            <li class="service-item">
+              <button type="button" class="service-row" aria-pressed="false" data-img="assets/images/service-mobile.webp" data-alt="Tablet with website wireframes, design system and content planning" data-caption="Proactive care, updates and continuous improvements — every single month.">
+                <span class="service-row__num">10</span><span class="service-row__name">Website maintenance<br><em>&amp; support</em></span><span class="service-row__icon"><svg><use href="#arrow-ne"/></svg></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="services__visual" data-services-visual role="img" aria-label="Responsive website mockups on desktop, tablet and mobile screens" aria-live="polite">
+          <div class="services__frame">
+            <img class="services__img is-active" id="serviceImgA" src="assets/images/service-web.webp" alt="" width="1100" height="825" loading="lazy">
+            <img class="services__img" id="serviceImgB" src="assets/images/service-web.webp" alt="" width="1100" height="825" loading="lazy">
+            <span class="services__tag label">FOLD® / CAPABILITIES</span>
+          </div>
+          <figcaption class="services__caption">
+            <span class="services__count" id="serviceCount">01 / 10</span>
+            <p id="serviceCaption">Bespoke front-ends — fast, accessible and built to scale with your business.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= WHY FOLD ================= -->
+    <section class="why" id="why" data-nav="light" aria-labelledby="whyTitle">
+      <div class="why__sticky">
+        <div class="why__bg" aria-hidden="true"><img src="assets/images/why-bg.webp" alt="" width="2000" height="1125" loading="lazy"></div>
+        <div class="why__shade" aria-hidden="true"></div>
+        <div class="why__grain" aria-hidden="true"></div>
+
+        <p class="why__kicker label">WHAT MAKES FOLD THE RIGHT PARTNER FOR YOU?</p>
+
+        <h2 class="why__headline" id="whyTitle" data-why-headline>
+          <span>STRATEGY-LED.</span>
+          <span>DESIGN-OBSESSED.</span>
+          <span><em class="serif">BUILT TO</em> PERFORM.</span>
+        </h2>
+
+        <div class="why__features" data-why-features>
+          <article class="why__feature why__feature--1">
+            <span class="why__feature-num label">[ 01 ]</span>
+            <h3 class="serif">Senior people, every time</h3>
+            <p>Every project is led by founder-level designers and engineers. No juniors learning on your budget.</p>
+          </article>
+          <article class="why__feature why__feature--2">
+            <span class="why__feature-num label">[ 02 ]</span>
+            <h3 class="serif">Conversion is in the brief</h3>
+            <p>We design for the action you need visitors to take — then measure it, test it and sharpen it.</p>
+          </article>
+          <article class="why__feature why__feature--3">
+            <span class="why__feature-num label">[ 03 ]</span>
+            <h3 class="serif">Fixed scope. Honest timelines.</h3>
+            <p>Clear milestones, weekly demos and no surprise invoices. You always know what happens next.</p>
+          </article>
+          <article class="why__feature why__feature--4">
+            <span class="why__feature-num label">[ 04 ]</span>
+            <h3 class="serif">Built to be handed over</h3>
+            <p>Clean, documented code and a full walkthrough — so your team stays in control after launch.</p>
+          </article>
+          <article class="why__feature why__feature--5">
+            <span class="why__feature-num label">[ 05 ]</span>
+            <h3 class="serif">We stay after launch</h3>
+            <p>Care plans, analytics and a rolling roadmap of improvements. A partner for the long run, not a one-off.</p>
+          </article>
+          <figure class="why__card" aria-hidden="true">
+            <img src="assets/images/tech-card.webp" alt="" width="900" height="1200" loading="lazy">
+            <figcaption class="label">DESIGN × CODE — ONE TEAM</figcaption>
+          </figure>
+        </div>
+
+        <div class="why__hint" aria-hidden="true"><span class="label">KEEP SCROLLING</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= TICKER ================= -->
+    <section class="ticker" aria-hidden="true">
+      <div class="ticker__row">
+        <div class="ticker__track">
+          <div class="ticker__set">
+            <span>WEB DESIGN</span><svg><use href="#star4"/></svg><span>WEB DEVELOPMENT</span><svg><use href="#star4"/></svg><span>E-COMMERCE</span><svg><use href="#star4"/></svg><span>UI / UX</span><svg><use href="#star4"/></svg><span>SHOPIFY</span><svg><use href="#star4"/></svg><span>WORDPRESS</span><svg><use href="#star4"/></svg>
+          </div>
+          <div class="ticker__set">
+            <span>WEB DESIGN</span><svg><use href="#star4"/></svg><span>WEB DEVELOPMENT</span><svg><use href="#star4"/></svg><span>E-COMMERCE</span><svg><use href="#star4"/></svg><span>UI / UX</span><svg><use href="#star4"/></svg><span>SHOPIFY</span><svg><use href="#star4"/></svg><span>WORDPRESS</span><svg><use href="#star4"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="ticker__row ticker__row--outline">
+        <div class="ticker__track ticker__track--reverse">
+          <div class="ticker__set">
+            <span>STRATEGY</span><svg><use href="#star4"/></svg><span>CONVERSION</span><svg><use href="#star4"/></svg><span>PERFORMANCE</span><svg><use href="#star4"/></svg><span>ACCESSIBILITY</span><svg><use href="#star4"/></svg><span>GROWTH</span><svg><use href="#star4"/></svg><span>FOLD®</span><svg><use href="#star4"/></svg>
+          </div>
+          <div class="ticker__set">
+            <span>STRATEGY</span><svg><use href="#star4"/></svg><span>CONVERSION</span><svg><use href="#star4"/></svg><span>PERFORMANCE</span><svg><use href="#star4"/></svg><span>ACCESSIBILITY</span><svg><use href="#star4"/></svg><span>GROWTH</span><svg><use href="#star4"/></svg><span>FOLD®</span><svg><use href="#star4"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK / TECHNOLOGIES ================= -->
+    <section class="stack" id="stack" aria-labelledby="stackTitle">
+      <div class="stack__wrap">
+        <div class="stack__intro">
+          <div class="stack__topline">
+            <span class="label">[ TECHNOLOGIES &amp; PLATFORMS ]</span>
+            <span class="label">MODERN BY DESIGN</span>
+          </div>
+          <h2 class="stack__title serif" id="stackTitle" data-split>Built on <em>modern foundations.</em> Finished with obsessive craft.</h2>
+          <p class="stack__lead" data-split>We choose the right tool for the job — never the trendiest. Every FOLD build is fast, secure, SEO-ready and easy for your team to own, whether that means Shopify, WordPress, a headless CMS or a fully custom stack.</p>
+          <dl class="stack__metrics" data-reveal>
+            <div><dt>99.9<sup>%</sup></dt><dd>Uptime target on every managed site</dd></div>
+            <div><dt>&lt;1.5<sup>s</sup></dt><dd>Average load time on mobile</dd></div>
+            <div><dt>100</dt><dd>Lighthouse performance ambition</dd></div>
+          </dl>
+          <p class="stack__scrollhint label" aria-hidden="true">SCROLL TO TURN THE PAGE <span>↓</span></p>
+        </div>
+
+        <div class="stack__stage" aria-label="Performance by default">
+          <p class="stack__kicker label">PERFORMANCE [ BY DEFAULT ]</p>
+
+          <div class="stack__3d" data-stack-scene aria-hidden="true">
+            <div class="stack__card3d" data-stack-card>
+              <div class="stack__face stack__face--front">
+                <img src="assets/images/tech-card.webp" alt="" width="900" height="1200" loading="lazy">
+                <span class="stack__face-label label">UX / UI — DESIGN SYSTEM</span>
+              </div>
+              <div class="stack__face stack__face--back">
+                <img src="assets/images/service-code.webp" alt="" width="1100" height="825" loading="lazy">
+                <span class="stack__face-label label">BUILD — CLEAN, SCALABLE CODE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack__guarantee">
+            <span class="label">[ ENGINEERED FOR SPEED ]</span>
+            <h3><span>PERFORMANCE</span><em class="serif">by default.</em></h3>
+          </div>
+
+          <p class="stack__copy">Core Web Vitals in the green, accessible markup, structured data and analytics wired in from day one. Every build is tested on real devices and real networks before it goes live.</p>
+
+          <div class="stack__stat">
+            <strong>99.9<sup>%</sup></strong>
+            <span class="label">UPTIME TARGET ON<br>EVERY MANAGED SITE</span>
+          </div>
+        </div>
+
+        <div class="stack__logos" aria-label="Technologies and platforms we work with">
+          <div class="logo-tile" data-reveal style="--d:.02s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M7 10h4l1.7-3h6.6l1.7 3h4v13.5l-2.8 3.5H9.8L7 23.5V10Zm4.3 2.2v11.4l1.5 1.7h6.4l1.5-1.7V12.2h-2.4l-1.5-2.8h-2.9l-1.5 2.8h-1.1Z" fill="currentColor"/><path d="M12.5 14.5h2.1l1.4 5.1 1.4-5.1h2.1L17.1 23h-2.2l-2.4-8.5Z" fill="currentColor"/></svg></span>
+            <span class="logo-tile__name logo-shopify">shopify</span><span class="logo-tile__cat label">E-COMMERCE</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.06s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 10 3.6 12L16 11l4.4 11L24 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+            <span class="logo-tile__name logo-wp">WordPress</span><span class="logo-tile__cat label">CMS</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.1s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="2.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="16" cy="16" rx="12" ry="4.8"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(120 16 16)"/></g></svg></span>
+            <span class="logo-tile__name logo-react">React</span><span class="logo-tile__cat label">FRONT-END</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.14s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="currentColor"/><path d="M11 22V10l10 12V10" fill="none" stroke="#f1f1ef" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+            <span class="logo-tile__name logo-next">NEXT.js</span><span class="logo-tile__cat label">FRAMEWORK</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.18s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M16 2.5 28 9.3v13.4L16 29.5 4 22.7V9.3L16 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.5 21V12l9 9v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <span class="logo-tile__name logo-node">node.js</span><span class="logo-tile__cat label">BACK-END</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.22s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="2.5" fill="currentColor"/><path d="M8 11h10M13 11v11" stroke="#f1f1ef" stroke-width="2.2" stroke-linecap="square"/><path d="M20.5 13.5c1 0 2 .4 2.6 1.1l-1.2 1.4c-.4-.4-.8-.6-1.3-.6-.8 0-1.2.3-1.2.9 0 1.8 3.8 1.1 3.8 3.8 0 1.6-1.3 2.5-3 2.5-1.2 0-2.3-.5-3-1.3l1.2-1.4c.5.6 1.1.9 1.7.9.8 0 1.2-.3 1.2-.8 0-1.8-3.8-1.1-3.8-3.8 0-1.4 1.1-2.4 2.7-2.4Z" fill="#f1f1ef"/></svg></span>
+            <span class="logo-tile__name logo-ts">TypeScript</span><span class="logo-tile__cat label">LANGUAGE</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.04s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M4 19c4-7 8 3 12-2s4-8 8-3 3 2 4 1M4 24c4-5 8 2 12-1s4-5 8-2 3 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="logo-tile__name logo-tw">tailwindcss</span><span class="logo-tile__cat label">STYLING</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.08s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M11 3h5v8h-5a4 4 0 0 1 0-8Zm5 0h3a4 4 0 0 1 0 8h-3V3Zm0 9h3a4 4 0 1 1 0 8h-3v-8Zm-5 0h5v8h-5a4 4 0 0 1 0-8Zm0 9h5v3a4 4 0 1 1-5-3Z" fill="currentColor"/></svg></span>
+            <span class="logo-tile__name logo-figma">Figma</span><span class="logo-tile__cat label">DESIGN</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.12s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M3 9h5l3.5 9L15 9h4l-6 15H9.5L3 9Zm14 0h4l2 6 2-6h4l-5.5 15h-3.5l1.6-4.2L18 9Z" fill="currentColor"/></svg></span>
+            <span class="logo-tile__name logo-webflow">Webflow</span><span class="logo-tile__cat label">NO-CODE</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.16s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20.5 10.5c-2.8-.8-6.2-.2-6.2 2.6 0 3.8 7.2 1.6 7.2 5.5 0 2.8-3.6 3.7-7.6 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="logo-tile__name logo-sanity">Sanity</span><span class="logo-tile__cat label">HEADLESS CMS</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.2s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M21.5 7c-2.5-1.6-8.2-2.2-11 .9-2.9 3.2.4 6.3 5.2 7.7 4.2 1.2 6.5 3 4.8 5.7-1.8 2.9-7.5 2.4-11.4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+            <span class="logo-tile__name logo-stripe">stripe</span><span class="logo-tile__cat label">PAYMENTS</span>
+          </div>
+          <div class="logo-tile" data-reveal style="--d:.24s">
+            <span class="logo-tile__icon"><svg viewBox="0 0 32 32"><path d="M16 4 29 27H3L16 4Z" fill="currentColor"/></svg></span>
+            <span class="logo-tile__name logo-vercel">Vercel</span><span class="logo-tile__cat label">CLOUD / DEPLOY</span>
+          </div>
+        </div>
+
+        <div class="stack__chips">
+          <span class="label">ALSO SHIPPING WITH</span>
+          <ul>
+            <li>Headless CMS</li><li>REST &amp; GraphQL APIs</li><li>Stripe &amp; payment gateways</li><li>CRM integrations</li><li>Technical SEO</li><li>WCAG 2.2 AA</li><li>Core Web Vitals</li><li>Analytics &amp; A/B testing</li><li>Cloud hosting</li><li>CI / CD deployment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="process" id="process" aria-labelledby="processTitle">
+      <div class="process__bar">
+        <span class="label">HOW WE WORK</span>
+        <span class="label">FOUR STAGES — ZERO GUESSWORK</span>
+        <span class="label">( 05 )</span>
+      </div>
+      <div class="process__layout">
+        <div class="process__aside">
+          <p class="section-kicker" data-reveal>[ OUR PROCESS ]</p>
+          <h2 class="process__title" id="processTitle" data-split>FROM FIRST CALL TO <em class="serif">FINAL DEPLOY.</em></h2>
+          <p class="process__intro" data-reveal>A proven four-stage process keeps projects calm, transparent and on time. You’ll always know exactly what we’re doing, why it matters and what happens next.</p>
+          <div class="process__progress" aria-hidden="true"><span id="processBar"></span></div>
+          <p class="process__duration label">TYPICAL TIMELINE — 6 TO 10 WEEKS</p>
+        </div>
+
+        <ol class="process__steps" id="processSteps">
+          <li class="process-step is-active" data-step="0" data-reveal>
+            <div class="process-step__head"><span class="process-step__num serif">01</span><span class="label">STAGE ONE — WEEK 1</span></div>
+            <h3>Discover &amp; define</h3>
+            <p>We start with your business, not a template. Stakeholder interviews, audience research and a review of your analytics tell us where the real opportunity is — and what success should look like.</p>
+            <ul class="process-step__tags"><li>Stakeholder workshop</li><li>Audience &amp; competitor review</li><li>Sitemap &amp; scope</li><li>Success metrics</li></ul>
+          </li>
+          <li class="process-step" data-step="1" data-reveal>
+            <div class="process-step__head"><span class="process-step__num serif">02</span><span class="label">STAGE TWO — WEEKS 2–3</span></div>
+            <h3>Design the experience</h3>
+            <p>From wireframes to a complete UI system, every layout is pressure-tested against real content and your conversion goals. You see clickable prototypes early — and we iterate in the open.</p>
+            <ul class="process-step__tags"><li>Wireframes &amp; user flows</li><li>Visual design system</li><li>Interactive prototype</li><li>Content direction</li></ul>
+          </li>
+          <li class="process-step" data-step="2" data-reveal>
+            <div class="process-step__head"><span class="process-step__num serif">03</span><span class="label">STAGE THREE — WEEKS 4–7</span></div>
+            <h3>Build &amp; integrate</h3>
+            <p>Clean, scalable code brings the design to life with the CMS, commerce platform and tools your team already relies on. Weekly staging demos keep everything visible; QA covers every device and edge case.</p>
+            <ul class="process-step__tags"><li>Front-end build</li><li>CMS / Shopify integration</li><li>API &amp; CRM connections</li><li>QA &amp; accessibility</li></ul>
+          </li>
+          <li class="process-step" data-step="3" data-reveal>
+            <div class="process-step__head"><span class="process-step__num serif">04</span><span class="label">STAGE FOUR — WEEK 8 →</span></div>
+            <h3>Launch, train &amp; improve</h3>
+            <p>A calm, checklist-led launch is followed by hands-on training and a clear improvement roadmap. We watch real behaviour after go-live and help you keep raising the bar month after month.</p>
+            <ul class="process-step__tags"><li>Launch checklist</li><li>Team training &amp; docs</li><li>Analytics &amp; tracking</li><li>Care plan &amp; roadmap</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="testimonials" id="testimonials" data-nav="light" aria-labelledby="testimonialsTitle" data-testimonials>
+      <h2 class="sr-only" id="testimonialsTitle">What our clients say about working with FOLD</h2>
+      <div class="testimonials__sticky" data-testimonials-slider>
+        <article class="t-slide is-active" data-slide="0" aria-hidden="false">
+          <div class="t-slide__bg" style="background-image:url('assets/images/testimonial-1.webp')" role="img" aria-label="Portrait of Maya Chen, founder of Aurelia Atelier"></div>
+          <div class="t-slide__shade" aria-hidden="true"></div>
+          <div class="t-slide__inner">
+            <div class="t-slide__top"><span class="label">CLIENT STORIES — 01 / 03</span><span class="label">FASHION · SHOPIFY PLUS</span></div>
+            <blockquote class="t-slide__quote">
+              <span class="t-slide__mark serif" aria-hidden="true">“</span>FOLD took a messy brief and turned it into the cleanest, fastest storefront we’ve ever had. Conversion is up 38% in our first quarter — and the site finally feels like our brand.
+            </blockquote>
+            <p class="t-slide__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <div class="t-slide__person">
+              <h3 class="t-slide__name"><span>MAYA</span> <em class="serif">CHEN</em></h3>
+              <p>Founder, Aurelia Atelier <span>·</span> New York</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-slide" data-slide="1" aria-hidden="true">
+          <div class="t-slide__bg" style="background-image:url('assets/images/testimonial-2.webp')" role="img" aria-label="Portrait of Daniel Okafor, COO of Northline"></div>
+          <div class="t-slide__shade" aria-hidden="true"></div>
+          <div class="t-slide__inner">
+            <div class="t-slide__top"><span class="label">CLIENT STORIES — 02 / 03</span><span class="label">B2B SAAS · PRODUCT SITE</span></div>
+            <blockquote class="t-slide__quote">
+              <span class="t-slide__mark serif" aria-hidden="true">“</span>They understood our product better than some of our own hires. The new site feels effortless — and qualified demo requests have doubled since launch.
+            </blockquote>
+            <p class="t-slide__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <div class="t-slide__person">
+              <h3 class="t-slide__name"><span>DANIEL</span> <em class="serif">OKAFOR</em></h3>
+              <p>COO, Northline <span>·</span> London</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-slide" data-slide="2" aria-hidden="true">
+          <div class="t-slide__bg" style="background-image:url('assets/images/testimonial-3.webp')" role="img" aria-label="Portrait of Priya Raman, Marketing Director at Juniper Roasters"></div>
+          <div class="t-slide__shade" aria-hidden="true"></div>
+          <div class="t-slide__inner">
+            <div class="t-slide__top"><span class="label">CLIENT STORIES — 03 / 03</span><span class="label">COFFEE · DTC SUBSCRIPTION</span></div>
+            <blockquote class="t-slide__quote">
+              <span class="t-slide__mark serif" aria-hidden="true">“</span>Every detail feels considered, from the first wireframe to the final checkout tweak. It’s the first agency that felt like part of our team rather than a supplier.
+            </blockquote>
+            <p class="t-slide__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <div class="t-slide__person">
+              <h3 class="t-slide__name"><span>PRIYA</span> <em class="serif">RAMAN</em></h3>
+              <p>Marketing Director, Juniper Roasters <span>·</span> Bengaluru</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="t-controls">
+          <span class="t-controls__count"><b id="tCurrent">01</b> <span>/ 03</span></span>
+          <div class="t-controls__dots" role="tablist" aria-label="Choose testimonial">
+            <button type="button" class="t-dot is-active" role="tab" aria-selected="true" aria-label="Show testimonial from Maya Chen" data-go="0"></button>
+            <button type="button" class="t-dot" role="tab" aria-selected="false" aria-label="Show testimonial from Daniel Okafor" data-go="1"></button>
+            <button type="button" class="t-dot" role="tab" aria-selected="false" aria-label="Show testimonial from Priya Raman" data-go="2"></button>
+          </div>
+          <button type="button" class="t-btn" id="tPrev" aria-label="Previous testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="t-btn" id="tNext" aria-label="Next testimonial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+        <span class="t-drag label" aria-hidden="true">DRAG TO SWITCH</span>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact" data-nav="light" aria-labelledby="contactTitle">
+      <div class="contact__grain" aria-hidden="true"></div>
+      <div class="contact__inner">
+        <div class="contact__head">
+          <div class="contact__meta"><span class="label">START A PROJECT</span><span class="label">[ 07 / 07 ]</span><span class="label">CURRENTLY BOOKING — Q1 2027</span></div>
+          <h2 class="contact__title" id="contactTitle">
+            <span class="line"><span class="line__text">READY TO BUILD</span></span>
+            <span class="line"><span class="line__text">SOMETHING <em class="serif">REMARKABLE?</em></span></span>
+          </h2>
+          <p class="contact__sub" data-split>Tell us where you are and where you want to go. We’ll come back within one business day with honest thoughts, next steps and a clear way forward.</p>
+        </div>
+
+        <div class="contact__grid">
+          <aside class="contact__aside">
+            <div class="contact__block">
+              <span class="label">EMAIL US</span>
+              <a class="contact__link" href="mailto:hello@fold.studio">hello@fold.studio <svg><use href="#arrow-ne"/></svg></a>
+            </div>
+            <div class="contact__block">
+              <span class="label">CALL US</span>
+              <a class="contact__link" href="tel:+917940001200">+91 79 4000 1200 <svg><use href="#arrow-ne"/></svg></a>
+            </div>
+            <div class="contact__block contact__block--serif">
+              <span class="label">WHAT HAPPENS NEXT?</span>
+              <p class="serif">A 30-minute discovery call, a clear scope and a fixed proposal within three working days.</p>
+            </div>
+            <p class="contact__avail"><i aria-hidden="true"></i> Two project slots open for Q1 2027</p>
+          </aside>
+
+          <form class="contact__form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name"><span>01</span> YOUR NAME</label>
+                <input id="cf-name" name="name" type="text" placeholder="Jane Cooper" autocomplete="name" required minlength="2" maxlength="100">
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="cf-email"><span>02</span> EMAIL ADDRESS</label>
+                <input id="cf-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required maxlength="180">
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-phone"><span>03</span> PHONE NUMBER</label>
+                <input id="cf-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required minlength="7" maxlength="30">
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="cf-company"><span>04</span> COMPANY <em>(OPTIONAL)</em></label>
+                <input id="cf-company" name="company" type="text" placeholder="Company or brand" autocomplete="organization" maxlength="120">
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-service"><span>05</span> WHAT DO YOU NEED?</label>
+                <div class="select-wrap">
+                  <select id="cf-service" name="service" required>
+                    <option value="" selected disabled>Select a service</option>
+                    <option>Custom website development</option>
+                    <option>Business website design</option>
+                    <option>E-commerce website development</option>
+                    <option>Shopify store development</option>
+                    <option>WordPress development</option>
+                    <option>Full-stack web development</option>
+                    <option>UI / UX design</option>
+                    <option>Website redesign &amp; optimization</option>
+                    <option>Landing page development</option>
+                    <option>Website maintenance &amp; support</option>
+                    <option>Not sure yet — let’s talk</option>
+                  </select>
+                </div>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="cf-budget"><span>06</span> BUDGET RANGE</label>
+                <div class="select-wrap">
+                  <select id="cf-budget" name="budget">
+                    <option value="" selected disabled>Select a range</option>
+                    <option>Under $5,000</option>
+                    <option>$5,000 – $10,000</option>
+                    <option>$10,000 – $25,000</option>
+                    <option>$25,000 – $50,000</option>
+                    <option>$50,000+</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-message"><span>07</span> TELL US ABOUT THE PROJECT</label>
+              <textarea id="cf-message" name="message" rows="3" placeholder="A few lines about your business, your goals and your timeline…" required minlength="10" maxlength="5000"></textarea>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-website">Leave this field empty</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-bottom">
+              <p class="form-note">By sending this form you agree to our privacy policy. No newsletters, no spam — just a considered reply.</p>
+              <button class="btn btn--light btn--submit" type="submit"><span>Send inquiry</span><svg><use href="#arrow-ne"/></svg></button>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOCATIONS ================= -->
+    <section class="locations" id="locations" data-nav="light" aria-labelledby="locTitle">
+      <div class="locations__bg" aria-hidden="true"><img id="locBgImg" src="assets/images/location-1.webp" alt="" width="1800" height="1012" loading="lazy"></div>
+      <div class="locations__shade" aria-hidden="true"></div>
+      <div class="locations__grain" aria-hidden="true"></div>
+
+      <div class="locations__inner">
+        <div class="locations__top">
+          <span class="label">[ GLOBAL DELIVERY · LOCAL PARTNERSHIP ]</span>
+          <div class="locations__tabs" role="tablist" aria-label="Our studios">
+            <button class="loc-tab is-active" id="locTab0" type="button" role="tab" aria-selected="true" aria-controls="locPanel" data-loc="0"><sup>01</sup> AHMEDABAD <span>HQ</span></button>
+            <button class="loc-tab" id="locTab1" type="button" role="tab" aria-selected="false" aria-controls="locPanel" data-loc="1"><sup>02</sup> DUBAI <span>CLIENT HUB</span></button>
+          </div>
+        </div>
+
+        <div class="locations__main" id="locPanel" role="tabpanel" aria-labelledby="locTab0" data-loc-panel>
+          <p class="locations__eyebrow label" data-loc-label>DESIGN &amp; ENGINEERING HQ — INDIA</p>
+          <h2 class="locations__title" id="locTitle"><span data-loc-line>STUDIO IN</span> <em class="serif" data-loc-title>AHMEDABAD.</em></h2>
+          <p class="locations__desc" data-loc-desc>Where strategy, design and code come together. Our 14-person team ships websites for ambitious brands across nine countries from Prahlad Nagar — and we like to meet every client face to face, wherever they are.</p>
+          <a class="btn btn--outline" href="mailto:hello@fold.studio" data-loc-cta><span>Start a conversation</span><svg><use href="#arrow-ne"/></svg></a>
+        </div>
+
+        <div class="locations__details">
+          <div><span class="label">ADDRESS</span><p data-loc-address>704 Titanium Heights, Prahlad Nagar,<br>Ahmedabad 380015, Gujarat, India</p></div>
+          <div><span class="label">LOCAL TIME</span><p><span data-loc-clock>--:--:--</span> <span data-loc-zone>IST (UTC +5:30)</span></p></div>
+          <div><span class="label">CONTACT</span><p><a data-loc-phone href="tel:+917940001200">+91 79 4000 1200</a><br><a href="mailto:hello@fold.studio">hello@fold.studio</a></p></div>
+        </div>
+
+        <div class="locations__stack" aria-hidden="true">
+          <figure class="loc-card loc-card--1"><img src="assets/images/work-aurelia.webp" alt="" width="1200" height="900" loading="lazy"></figure>
+          <figure class="loc-card loc-card--2"><img src="assets/images/work-oakhouse.webp" alt="" width="1200" height="900" loading="lazy"></figure>
+          <figure class="loc-card loc-card--3"><img src="assets/images/work-northline.webp" alt="" width="1200" height="900" loading="lazy"></figure>
+        </div>
+
+        <span class="locations__corner label">FOLD® — WORKING WORLDWIDE / AHMEDABAD · DUBAI · NEW YORK</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand-wrap">
+          <a class="footer__brand" href="#intro" aria-label="FOLD — back to top">
+            <svg class="footer__mark" aria-hidden="true"><use href="#f-mark"/></svg>
+            <span class="footer__word">FOLD<sup>®</sup></span>
+          </a>
+          <p class="footer__tagline serif">Websites that work as good as they look.</p>
+        </div>
+        <a class="footer__talk serif" href="mailto:hello@fold.studio">Have a project in mind?<br><em>Let’s make it real.</em> <svg><use href="#arrow-ne"/></svg></a>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3 class="label">STUDIOS</h3>
+          <p>704 Titanium Heights,<br>Prahlad Nagar, Ahmedabad 380015, India<br><span class="footer__time"><i></i>LOCAL <span data-footer-time="Asia/Kolkata">--:--</span> IST</span></p>
+          <p>Bay Square, Business Bay,<br>Dubai, UAE<br><span class="footer__time"><i></i>LOCAL <span data-footer-time="Asia/Dubai">--:--</span> GST</span></p>
+        </div>
+        <div class="footer__col">
+          <h3 class="label">EXPLORE</h3>
+          <a href="#about">About FOLD</a>
+          <a href="#work">Selected work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Our process</a>
+          <a href="#testimonials">Client stories</a>
+          <a href="#stack">Technologies</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="label">SERVICES</h3>
+          <a href="#services">Web design &amp; development</a>
+          <a href="#services">E-commerce &amp; Shopify</a>
+          <a href="#services">WordPress development</a>
+          <a href="#services">UI / UX design</a>
+          <a href="#services">Website redesign</a>
+          <a href="#services">Maintenance &amp; support</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="label">CONNECT</h3>
+          <a href="mailto:hello@fold.studio">hello@fold.studio</a>
+          <a href="tel:+917940001200">+91 79 4000 1200</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://www.dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble ↗</a>
+          <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 FOLD Studio. All rights reserved.</p>
+        <p class="footer__legal"><a href="privacy.html">Privacy policy</a> <span>·</span> <a href="terms.html">Terms &amp; conditions</a></p>
+        <p>Independent web design &amp; development studio.</p>
+        <a href="#intro" class="footer__toplink">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT MODAL ================= -->
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="project-modal__backdrop" data-modal-close></div>
+    <div class="project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
+      <button class="project-modal__close" id="projectModalClose" type="button" aria-label="Close case study">CLOSE <span aria-hidden="true">×</span></button>
+      <div class="project-modal__media"><img id="pmImage" src="assets/images/work-aurelia.webp" alt="" width="1200" height="900"></div>
+      <div class="project-modal__body">
+        <p class="label" id="pmTag">CASE STUDY — 001</p>
+        <h3 id="pmTitle">Aurelia Atelier</h3>
+        <p class="project-modal__summary serif" id="pmSummary"></p>
+        <p class="project-modal__text" id="pmText"></p>
+        <div class="project-modal__section">
+          <span class="label">WHAT WE DID</span>
+          <ul class="project-modal__services" id="pmServices"></ul>
+        </div>
+        <div class="project-modal__section">
+          <span class="label">THE OUTCOME</span>
+          <dl class="project-modal__results" id="pmResults"></dl>
+        </div>
+        <div class="project-modal__actions">
+          <a class="btn btn--dark" href="#contact" id="pmCta"><span>Start a project like this</span><svg><use href="#arrow-ne"/></svg></a>
+          <a class="project-modal__visit" id="pmVisit" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit live site <svg><use href="#arrow-ne"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>FOLD — Project Mockups</title>
+<style>
+@font-face{font-family:'Inter Tight';src:url('../assets/fonts/InterTight-normal.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('../assets/fonts/InstrumentSerif-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('../assets/fonts/InstrumentSerif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:900px;overflow:hidden;background:#111}
+body{font-family:'Inter Tight',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.board{width:1200px;height:900px;position:relative;overflow:hidden;display:none}
+.board.active{display:block}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.browser{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.28),0 12px 30px rgba(0,0,0,.16);z-index:2}
+.chrome{height:34px;background:#f2f1ee;display:flex;align-items:center;padding:0 16px;gap:6px;border-bottom:1px solid rgba(0,0,0,.06);position:relative}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#c9c6c0;display:block}
+.chrome .url{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e5e2dd;border-radius:20px;font-size:10px;letter-spacing:.04em;color:#777;padding:4px 46px;white-space:nowrap}
+.chrome.dark{background:#17191d;border-color:#ffffff12}
+.chrome.dark i{background:#3b3f47}.chrome.dark .url{background:#22262d;color:#8890a0}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:9px 16px;font-size:11px;font-weight:600;letter-spacing:.03em}
+.bigword{position:absolute;font-family:'Instrument Serif',Georgia,serif;line-height:.8;white-space:nowrap;z-index:1;user-select:none}
+
+/* 1 AURELIA */
+.aurelia{background:#d8cabd}
+.aurelia .bigword{bottom:-38px;left:50%;transform:translateX(-50%);font-size:248px;color:#f6efe7;letter-spacing:-.04em}
+.aurelia .browser{width:910px;left:145px;top:128px}
+.aurelia .site{background:#f4efe7;height:642px;color:#221d1a;position:relative;overflow:hidden}
+.aurelia .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 34px;font-size:9px;letter-spacing:.18em;font-weight:600}
+.aurelia .nav b{font-family:'Instrument Serif';font-size:24px;font-weight:400;letter-spacing:.16em}
+.aurelia .hero{display:grid;grid-template-columns:1.02fr .98fr;height:440px;padding:0 34px;gap:30px}
+.aurelia .copy{padding-top:40px}
+.aurelia .eyebrow{font-size:9px;letter-spacing:.22em;color:#8e7665;font-weight:600;margin-bottom:22px}
+.aurelia h1{font-family:'Instrument Serif';font-weight:400;font-size:64px;line-height:.94;letter-spacing:-.025em}
+.aurelia h1 em{font-style:italic;color:#8a5a42}
+.aurelia p{font-size:12px;line-height:1.55;color:#6d6259;width:290px;margin-top:22px}
+.aurelia .cta{margin-top:26px;background:#221d1a;color:#fff;border-radius:0;padding:12px 20px;font-size:9px;letter-spacing:.14em}
+.aurelia .pic{height:400px;overflow:hidden;border-radius:2px;position:relative}
+.aurelia .pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.aurelia .pic:after{content:'SPRING / SUMMER 2026';position:absolute;left:14px;bottom:12px;color:#fff;font-size:8px;letter-spacing:.2em}
+.aurelia .strip{display:flex;justify-content:space-between;padding:15px 34px;border-top:1px solid #ded5ca;font-size:8px;letter-spacing:.18em;color:#8e8279;font-weight:500}
+.aurelia .chip{position:absolute;right:64px;top:58px;width:112px;height:112px;border-radius:50%;background:#7a0c07;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;letter-spacing:.12em;line-height:1.35;transform:rotate(10deg);z-index:4;box-shadow:0 14px 28px rgba(0,0,0,.28)}
+
+/* 2 NORTHLINE */
+.northline{background:radial-gradient(90% 90% at 75% 15%,#15345c 0%,#081426 48%,#050b14 100%)}
+.northline .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:#2f74ff;filter:blur(140px);opacity:.38;right:-80px;top:-160px}
+.northline .browser{width:950px;left:125px;top:98px;box-shadow:0 60px 120px rgba(0,0,0,.65)}
+.northline .site{background:#08111f;height:670px;display:grid;grid-template-columns:170px 1fr;color:#dbe7ff}
+.northline .side{border-right:1px solid #ffffff10;padding:24px 18px}
+.northline .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:-.02em;color:#fff;margin-bottom:32px}
+.northline .logo i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#56a0ff,#2b57ff);display:block}
+.northline .menu{font-size:10px;color:#7285a4;display:flex;flex-direction:column;gap:7px}
+.northline .menu span{padding:9px 11px;border-radius:7px}
+.northline .menu span.on{background:#12294a;color:#9ec5ff}
+.northline .sidecard{margin-top:36px;background:linear-gradient(150deg,#1a3a68,#0d203c);border:1px solid #ffffff12;border-radius:12px;padding:14px}
+.northline .sidecard b{font-size:10px;display:block;color:#fff;margin-bottom:6px}
+.northline .sidecard p{font-size:9px;line-height:1.45;color:#8ba5ca}
+.northline .main{padding:24px 28px}
+.northline .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.northline .top h3{font-size:22px;font-weight:600;letter-spacing:-.03em;color:#fff}
+.northline .top p{font-size:10px;color:#7388a7;margin-top:4px}
+.northline .avatars{display:flex}
+.northline .avatars i{width:26px;height:26px;border-radius:50%;border:2px solid #08111f;margin-left:-7px;background:linear-gradient(135deg,#7bb2ff,#274cff)}
+.northline .avatars i:nth-child(2){background:linear-gradient(135deg,#ffb27b,#ff5f3d)}.northline .avatars i:nth-child(3){background:linear-gradient(135deg,#86f5d2,#17a37a)}
+.northline .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.northline .stat{background:#0d192c;border:1px solid #ffffff0e;border-radius:12px;padding:14px 15px}
+.northline .stat small{font-size:8.5px;letter-spacing:.1em;color:#6f84a3;text-transform:uppercase}
+.northline .stat b{display:block;font-size:25px;font-weight:600;letter-spacing:-.04em;color:#fff;margin:6px 0 2px}
+.northline .stat span{font-size:8.5px;color:#4fd6a4}.northline .stat span.down{color:#ff8f7a}
+.northline .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.northline .card{background:#0d192c;border:1px solid #ffffff0e;border-radius:12px;padding:16px}
+.northline .card h4{font-size:10px;color:#a9bcd8;font-weight:500;display:flex;justify-content:space-between}
+.northline .chart{height:175px;margin-top:12px;position:relative;display:flex;align-items:flex-end;gap:9px;padding:0 2px;border-bottom:1px solid #ffffff14}
+.northline .bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#4f9bff,#2255e8);opacity:.92}
+.northline .bar:nth-child(even){background:linear-gradient(180deg,#2c4d92,#1a3266);opacity:.75}
+.northline .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.northline .donut{width:118px;height:118px;border-radius:50%;margin:20px auto 12px;background:conic-gradient(#4f9bff 0 62%,#2a72ff 62% 78%,#173661 78% 100%);position:relative}
+.northline .donut:after{content:'';position:absolute;inset:20px;border-radius:50%;background:#0d192c}
+.northline .donut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#fff;z-index:2}
+.northline .legend{display:flex;justify-content:center;gap:12px;font-size:8px;color:#7d92b1}
+.northline .legend i{display:inline-block;width:6px;height:6px;border-radius:2px;background:#4f9bff;margin-right:4px}
+
+/* 3 OAKHOUSE */
+.oakhouse{background:#b9a38d}
+.oakhouse .bigword{left:-18px;bottom:-30px;font-size:230px;color:#d8c7b6;letter-spacing:-.03em}
+.oakhouse .browser{width:956px;left:122px;top:102px}
+.oakhouse .site{height:668px;background:#1e2a25;color:#fff;position:relative;overflow:hidden}
+.oakhouse .hero{height:430px;background:url('../assets/images/proj/hotel2.webp') center 58%/cover no-repeat;position:relative}
+.oakhouse .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,16,.45),rgba(10,20,16,.06) 42%,rgba(10,20,16,.72))}
+.oakhouse .nav{position:absolute;left:0;right:0;top:0;padding:24px 36px;display:flex;justify-content:space-between;align-items:center;z-index:2;font-size:9px;letter-spacing:.18em}
+.oakhouse .nav b{font-family:'Instrument Serif';font-weight:400;font-size:25px;letter-spacing:.1em}
+.oakhouse .nav span{margin-left:26px;opacity:.86}
+.oakhouse .hero-copy{position:absolute;left:38px;bottom:86px;z-index:2}
+.oakhouse .hero-copy small{font-size:9px;letter-spacing:.24em;color:#f2d7b6}
+.oakhouse .hero-copy h1{font-family:'Instrument Serif';font-weight:400;font-size:70px;line-height:.9;letter-spacing:-.02em;margin-top:12px}
+.oakhouse .hero-copy h1 em{color:#f1c897}
+.oakhouse .book{position:absolute;z-index:3;left:38px;right:38px;bottom:24px;background:#f6f0e6;color:#24312b;border-radius:6px;display:grid;grid-template-columns:repeat(4,1fr) auto;padding:14px 16px;gap:14px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.oakhouse .book div small{display:block;font-size:7.5px;letter-spacing:.16em;color:#9a8b78;margin-bottom:4px}
+.oakhouse .book div b{font-size:11px;font-weight:600}
+.oakhouse .book span{background:#2c3b33;color:#fff;border-radius:4px;padding:11px 18px;font-size:9px;letter-spacing:.12em}
+.oakhouse .lower{display:flex;justify-content:space-between;align-items:center;padding:28px 38px;background:#22302a}
+.oakhouse .lower p{font-family:'Instrument Serif';font-size:24px;line-height:1.1;width:390px;color:#e9e0d2}
+.oakhouse .lower p em{color:#e8b47c}
+.oakhouse .mini{display:flex;gap:10px}
+.oakhouse .mini img{width:120px;height:92px;object-fit:cover;border-radius:3px;opacity:.92}
+
+/* 4 KANSO */
+.kanso{background:#dde2d8}
+.kanso .bigword{right:20px;top:20px;font-size:150px;color:#cfd6ca;letter-spacing:.08em}
+.kanso .browser{width:1040px;left:80px;top:74px;box-shadow:0 40px 90px rgba(44,58,48,.28)}
+.kanso .chrome{background:#f6f6f2}
+.kanso .site{background:#f7f6f1;height:718px;color:#20261f;padding:0 38px;position:relative;overflow:hidden}
+.kanso .nav{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border-bottom:1px solid #e5e2d8;font-size:9px;letter-spacing:.16em}
+.kanso .nav b{font-family:'Inter Tight';font-weight:700;font-size:18px;letter-spacing:.34em}
+.kanso .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding-top:28px}
+.kanso .kicker{font-size:8.5px;letter-spacing:.22em;color:#7c8775}
+.kanso h1{font-family:'Instrument Serif';font-size:76px;line-height:.9;letter-spacing:-.025em;margin-top:18px;font-weight:400}
+.kanso h1 em{font-style:italic;color:#6d8168}
+.kanso .desc{font-size:11.5px;line-height:1.6;color:#73796d;width:290px;margin-top:20px}
+.kanso .cta{margin-top:24px;display:flex;gap:10px}
+.kanso .cta .pill{background:#273125;color:#fff}
+.kanso .cta .pill.alt{background:transparent;color:#273125;border:1px solid #bec4b7}
+.kanso .vase-wrap{position:relative;height:260px;display:flex;justify-content:center;align-items:flex-end}
+.kanso .vase{width:205px;height:250px;border-radius:100px 100px 36px 36px;background:linear-gradient(100deg,#e9e4d8 0%,#d7d2c7 55%,#bdb8ad 100%);box-shadow:inset -18px 0 30px rgba(0,0,0,.12),0 28px 38px rgba(60,60,50,.22);position:relative}
+.kanso .vase:before{content:'';position:absolute;left:50%;top:-84px;width:2px;height:120px;background:#5d6a54;transform:translateX(-50%) rotate(8deg);transform-origin:bottom}
+.kanso .vase:after{content:'';position:absolute;left:66%;top:-72px;width:46px;height:22px;border-radius:100% 0 100% 0;background:#859277;transform:rotate(-24deg)}
+.kanso .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.kanso .prod{background:#efede5;border-radius:5px;overflow:hidden;position:relative}
+.kanso .prod img{width:100%;height:136px;object-fit:cover;display:block}
+.kanso .prod div{padding:10px 12px;display:flex;justify-content:space-between;font-size:9.5px;font-weight:600;letter-spacing:.02em}
+.kanso .prod span{color:#7e8678;font-weight:500}
+
+/* 5 ATLAS */
+.atlas{background:#d9d5ce}
+.atlas .bigword{left:50%;bottom:-36px;transform:translateX(-50%);font-size:280px;color:#c6c1b7;letter-spacing:.02em;font-family:'Inter Tight';font-weight:800}
+.atlas .browser{width:980px;left:110px;top:84px;box-shadow:0 50px 90px rgba(34,32,28,.32)}
+.atlas .chrome{background:#151515;border-color:#fff1}
+.atlas .site{background:#f0efe9;height:686px;color:#111;position:relative;overflow:hidden}
+.atlas .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;font-size:8.5px;letter-spacing:.18em;font-weight:600}
+.atlas .nav b{font-weight:800;font-size:19px;letter-spacing:.28em}
+.atlas .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;height:420px}
+.atlas .hero-img{background:url('../assets/images/proj/arch2.webp') center/cover no-repeat;filter:grayscale(1) contrast(1.1);position:relative}
+.atlas .hero-copy{padding:28px 30px 0 30px;display:flex;flex-direction:column}
+.atlas .hero-copy small{font-size:8.5px;letter-spacing:.2em;color:#777}
+.atlas .hero-copy h1{font-weight:700;font-size:66px;line-height:.86;letter-spacing:-.055em;text-transform:uppercase;margin-top:auto}
+.atlas .hero-copy h1 span{display:block;color:#8b8b84}
+.atlas .hero-copy p{font-size:11px;line-height:1.55;color:#686760;margin-top:16px;width:260px}
+.atlas .hero-copy .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c9c7be;margin-top:18px;padding-top:14px;font-size:8.5px;letter-spacing:.16em;font-weight:600}
+.atlas .projects{display:grid;grid-template-columns:1fr 1.4fr .7fr;gap:14px;padding:14px 30px 0}
+.atlas .pcard img{width:100%;height:138px;object-fit:cover;filter:grayscale(1) contrast(1.06);display:block}
+.atlas .pcard div{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.14em;margin-top:9px;font-weight:600}
+.atlas .pcard div span{color:#8a8880;font-weight:500}
+.atlas .blackcard{background:#111;color:#fff;height:138px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.atlas .blackcard b{font-family:'Instrument Serif';font-weight:400;font-size:27px;line-height:1}
+.atlas .blackcard span{font-size:8.5px;letter-spacing:.16em;color:#aaa}
+
+/* 6 PULSE */
+.pulse{background:#ded8cf}
+.pulse .bigword{left:30px;bottom:-30px;font-family:'Inter Tight';font-weight:900;font-size:230px;letter-spacing:-.07em;color:#d0c8bc;text-transform:uppercase}
+.pulse .browser{width:790px;left:64px;top:116px}
+.pulse .site{height:610px;background:#f5f1ea;color:#171513;position:relative;overflow:hidden}
+.pulse .nav{display:flex;justify-content:space-between;align-items:center;padding:19px 28px;font-size:9px;letter-spacing:.12em;font-weight:600}
+.pulse .nav b{font-weight:900;font-size:18px;letter-spacing:-.04em;display:flex;align-items:center;gap:6px}
+.pulse .nav b i{width:14px;height:14px;border-radius:50%;background:#e23a2b;display:block}
+.pulse .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;padding:16px 28px 0}
+.pulse .hero h1{font-weight:900;font-size:66px;line-height:.85;letter-spacing:-.06em;text-transform:uppercase}
+.pulse .hero h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;color:#e23a2b;font-size:72px;display:block}
+.pulse p{font-size:11px;line-height:1.55;color:#6a645c;width:250px;margin-top:18px}
+.pulse .hero .pill{background:#e23a2b;color:#fff;margin-top:22px;font-weight:700}
+.pulse .imgbox{height:290px;border-radius:12px;overflow:hidden;position:relative}
+.pulse .imgbox img{width:100%;height:100%;object-fit:cover}
+.pulse .float{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 10px 20px rgba(0,0,0,.18);display:flex;gap:9px;align-items:center}
+.pulse .float i{width:28px;height:28px;border-radius:50%;background:conic-gradient(#e23a2b 0 72%,#f1ded9 72% 100%);display:block;position:relative}
+.pulse .float i:after{content:'';position:absolute;inset:6px;border-radius:50%;background:#fff}
+.pulse .float b{font-size:10px;display:block}.pulse .float span{font-size:8px;color:#888}
+.pulse .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 28px 0}
+.pulse .scard{background:#fff;border-radius:10px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center}
+.pulse .scard b{font-size:22px;font-weight:800;letter-spacing:-.05em}.pulse .scard span{font-size:8px;letter-spacing:.1em;color:#8a837a;text-transform:uppercase;display:block;margin-top:2px}
+.pulse .scard i{width:9px;height:9px;border-radius:50%;background:#e23a2b}
+.pulse .phone{position:absolute;width:250px;height:520px;right:82px;top:180px;background:#141312;border-radius:40px;padding:10px;z-index:4;box-shadow:0 40px 80px rgba(0,0,0,.4),inset 0 0 0 2px #333;transform:rotate(4deg)}
+.pulse .pscreen{background:#f4efe8;border-radius:32px;overflow:hidden;height:100%;position:relative;padding:18px}
+.pulse .notch{width:74px;height:18px;background:#141312;border-radius:99px;margin:0 auto 14px}
+.pulse .pscreen small{font-size:8px;letter-spacing:.12em;color:#8e877d}
+.pulse .pscreen h3{font-weight:900;font-size:26px;line-height:.92;letter-spacing:-.05em;text-transform:uppercase;margin-top:8px}
+.pulse .pimage{height:215px;border-radius:18px;margin-top:14px;background:url('../assets/images/proj/fitness2.webp');background-size:cover;background-position:center;position:relative}
+.pulse .pimage .live{position:absolute;left:10px;bottom:10px;background:#e23a2b;color:#fff;border-radius:99px;font-size:8px;font-weight:700;letter-spacing:.1em;padding:7px 11px}
+.pulse .plist{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.pulse .plist div{background:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:600}
+.pulse .plist span{color:#9a9389;font-weight:500;font-size:8px}
+
+/* 7 JUNIPER */
+.juniper{background:#203a30}
+.juniper .bigword{color:#2f4f42;left:50%;top:-34px;transform:translateX(-50%);font-size:218px;letter-spacing:-.02em;font-family:'Instrument Serif';white-space:nowrap}
+.juniper .ring{position:absolute;width:520px;height:520px;border:1px solid #ffffff1c;border-radius:50%;right:-180px;bottom:-200px}
+.juniper .browser{width:930px;left:135px;top:112px}
+.juniper .chrome{background:#f0e7d9;border-color:#00000014}
+.juniper .chrome .url{background:#e2d6c5}
+.juniper .site{background:#f3eadc;height:642px;color:#1f2e25;position:relative;overflow:hidden}
+.juniper .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font-size:9px;letter-spacing:.14em;font-weight:600}
+.juniper .nav b{font-family:'Instrument Serif';font-weight:400;font-size:25px;letter-spacing:.02em}
+.juniper .hero{display:grid;grid-template-columns:1fr 1.06fr;gap:26px;padding:6px 32px 0}
+.juniper .hero small{font-size:8.5px;letter-spacing:.2em;color:#8e6a48;font-weight:700}
+.juniper .hero h1{font-family:'Instrument Serif';font-size:70px;line-height:.9;letter-spacing:-.02em;font-weight:400;margin-top:12px}
+.juniper .hero h1 em{font-style:italic;color:#b3532f}
+.juniper .hero p{font-size:11px;line-height:1.58;color:#6e6f60;width:290px;margin-top:18px}
+.juniper .hero .pill{background:#223c30;color:#fff;margin-top:20px}
+.juniper .bags{height:335px;position:relative}
+.juniper .bags .mainbag{position:absolute;right:10px;top:0;width:295px;height:335px;object-fit:cover;border-radius:5px;box-shadow:0 22px 36px rgba(30,40,30,.24)}
+.juniper .bags .smallbag{position:absolute;left:2px;bottom:-2px;width:150px;height:132px;object-fit:cover;border-radius:5px;border:7px solid #f3eadc;box-shadow:0 14px 24px rgba(30,40,30,.22)}
+.juniper .bagtag{position:absolute;right:-10px;top:22px;background:#b3532f;color:#fff;border-radius:50%;width:86px;height:86px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:8px;letter-spacing:.1em;line-height:1.35;transform:rotate(9deg);z-index:3;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.juniper .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 32px 0}
+.juniper .p{background:#ece0cf;border-radius:5px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+.juniper .p b{font-size:11px;display:block}.juniper .p span{font-size:8px;color:#8b806d;letter-spacing:.08em}
+.juniper .p i{width:30px;height:30px;border-radius:50%;border:1px solid #c7b9a2;position:relative}
+.juniper .p i:after{content:'';position:absolute;inset:8px;border-radius:50%;background:#223c30}
+
+/* 8 EMBER */
+.ember{background:#0d0e10}
+.ember .bigword{left:50%;top:26px;transform:translateX(-50%);font-family:'Inter Tight';font-weight:900;font-size:170px;letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #ffffff1c;z-index:1}
+.ember .glow{position:absolute;width:560px;height:560px;border-radius:50%;background:#ff7a1a;filter:blur(160px);opacity:.18;right:40px;bottom:-140px}
+.ember .browser{width:960px;left:120px;top:102px;box-shadow:0 60px 110px rgba(0,0,0,.7)}
+.ember .site{background:#101114;height:664px;color:#f4efe7;display:grid;grid-template-columns:1fr 1.05fr;position:relative;overflow:hidden}
+.ember .copy{padding:44px 0 0 40px}
+.ember .kicker{font-size:8.5px;letter-spacing:.22em;color:#ff9d52;font-weight:700}
+.ember .copy h1{font-weight:700;font-size:60px;line-height:.9;letter-spacing:-.045em;text-transform:uppercase;margin-top:20px}
+.ember .copy h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;color:#ff9d52;font-size:66px;display:block}
+.ember .copy p{font-size:11px;line-height:1.6;color:#8e9098;width:270px;margin-top:18px}
+.ember .copy .pill{background:#ff8a2b;color:#18120c;margin-top:22px;font-weight:700}
+.ember .metric{display:flex;gap:26px;margin-top:30px}
+.ember .metric div b{font-size:21px;font-weight:600;letter-spacing:-.03em;display:block}.ember .metric div span{font-size:8px;letter-spacing:.1em;color:#747780;text-transform:uppercase}
+.ember .visual{position:relative;padding:26px 26px 26px 8px}
+.ember .map{height:360px;border-radius:12px;background:radial-gradient(circle at 60% 40%,#23252c 0,#15161b 70%);border:1px solid #ffffff12;position:relative;overflow:hidden;margin-top:18px}
+.ember .map .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;transform:perspective(420px) rotateX(42deg) scale(1.35);transform-origin:center 70%;opacity:.8}
+.ember .map svg{position:absolute;inset:0;width:100%;height:100%}
+.ember .map .dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#ff8a2b;box-shadow:0 0 0 5px #ff8a2b33}
+.ember .map .dot.b{background:#fff;box-shadow:0 0 0 5px #ffffff1f}
+.ember .tag{position:absolute;background:#1b1c21;border:1px solid #ffffff18;border-radius:8px;padding:8px 10px;font-size:8.5px;color:#d8d3ca;box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.ember .tag b{display:block;color:#fff;font-size:10px;margin-bottom:2px}
+.ember .tag span{color:#ff9d52}
+.ember .route{display:flex;gap:10px;margin-top:14px}
+.ember .rcard{flex:1;background:#181a1f;border:1px solid #ffffff0f;border-radius:10px;padding:12px 13px}
+.ember .rcard small{font-size:8px;color:#7d8089;letter-spacing:.1em;text-transform:uppercase}
+.ember .rcard b{display:block;font-size:17px;margin-top:4px;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- AURELIA -->
+<section class="board aurelia" data-board="aurelia">
+  <div class="bigword">Aurelia</div>
+  <div class="chip">NEW SEASON<br>SS / 26</div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">aurelia-atelier.com</span></div>
+    <div class="site">
+      <div class="nav"><span>NEW IN</span><span>WOMEN</span><b>AURELIA</b><span>ACCESSORIES</span><span>JOURNAL</span><span>BAG (0)</span></div>
+      <div class="hero">
+        <div class="copy">
+          <div class="eyebrow">THE SPRING EDIT — 04</div>
+          <h1>Quiet luxury,<br><em>made to move.</em></h1>
+          <p>Considered silhouettes in natural fibres, cut for the way you actually live. Limited runs, timeless intent.</p>
+          <span class="pill cta">EXPLORE THE COLLECTION →</span>
+        </div>
+        <div class="pic"><img src="../assets/images/proj/fashion2.webp" alt=""></div>
+      </div>
+      <div class="strip"><span>COMPLIMENTARY SHIPPING OVER $200</span><span>NEW ARRIVALS WEEKLY</span><span>MADE IN SMALL BATCHES</span><span>BOOK A STYLING APPOINTMENT</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NORTHLINE -->
+<section class="board northline" data-board="northline">
+  <div class="glow"></div>
+  <div class="browser">
+    <div class="chrome dark"><i></i><i></i><i></i><span class="url">app.northline.io/overview</span></div>
+    <div class="site">
+      <aside class="side">
+        <div class="logo"><i></i>Northline</div>
+        <div class="menu"><span class="on">Overview</span><span>Revenue</span><span>Customers</span><span>Forecasts</span><span>Integrations</span><span>Reports</span></div>
+        <div class="sidecard"><b>Q3 forecast ready</b><p>Your updated projection is 12% above plan. Review assumptions →</p></div>
+      </aside>
+      <main class="main">
+        <div class="top"><div><h3>Good morning, Maya</h3><p>Here's how Northline is performing this quarter.</p></div><div class="avatars"><i></i><i></i><i></i></div></div>
+        <div class="stats">
+          <div class="stat"><small>Monthly recurring</small><b>$248,920</b><span>↑ 18.4% vs last month</span></div>
+          <div class="stat"><small>Active customers</small><b>8,412</b><span>↑ 6.2% vs last month</span></div>
+          <div class="stat"><small>Net churn</small><b>1.8%</b><span class="down">↓ 0.4% improvement</span></div>
+        </div>
+        <div class="grid">
+          <div class="card"><h4>Revenue overview <span>Last 12 months</span></h4>
+            <div class="chart">
+              <div class="bar" style="height:38%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:46%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:82%"></div><div class="bar" style="height:100%"></div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 74 C14 66 18 62 30 58 S48 46 60 38 S80 28 98 12" fill="none" stroke="#8fe0ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+            </div>
+          </div>
+          <div class="card"><h4>Plan mix <span>Live</span></h4><div class="donut"><b>62%</b></div><div class="legend"><span><i></i>Scale</span><span><i style="background:#2a72ff"></i>Growth</span><span><i style="background:#173661"></i>Starter</span></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- OAKHOUSE -->
+<section class="board oakhouse" data-board="oakhouse">
+  <div class="bigword">Oakhouse</div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">oakhouse-retreats.com</span></div>
+    <div class="site">
+      <div class="hero">
+        <div class="nav"><b>OAKHOUSE</b><div><span>STAY</span><span>DINE</span><span>SPA</span><span>JOURNAL</span></div><span>BOOK A ROOM</span></div>
+        <div class="hero-copy"><small>SIEM REAP · CAMBODIA</small><h1>A slower kind<br>of <em>somewhere.</em></h1></div>
+      </div>
+      <div class="book">
+        <div><small>ARRIVAL</small><b>14 June 2026</b></div><div><small>DEPARTURE</small><b>18 June 2026</b></div><div><small>GUESTS</small><b>2 adults</b></div><div><small>ROOM</small><b>Garden suite</b></div><span>CHECK AVAILABILITY →</span>
+      </div>
+      <div class="lower">
+        <p>An intimate retreat of teak, lantern light and still water — <em>made for unhurried days.</em></p>
+        <div class="mini"><img src="../assets/images/proj/hotel.webp" alt=""><img src="../assets/images/proj/hotel2.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KANSO -->
+<section class="board kanso" data-board="kanso">
+  <div class="bigword">Kanso</div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">kanso-home.com</span></div>
+    <div class="site">
+      <div class="nav"><span>SHOP</span><span>COLLECTIONS</span><b>KANSO</b><span>OUR CRAFT</span><span>JOURNAL</span><span>CART (2)</span></div>
+      <div class="hero">
+        <div class="copy">
+          <div class="kicker">THE EVERYDAY COLLECTION</div>
+          <h1>Objects with<br><em>room to breathe.</em></h1>
+          <p>Hand-finished ceramics for slow mornings and long dinners. Made in small batches by independent studios.</p>
+          <div class="cta"><span class="pill">SHOP THE COLLECTION →</span><span class="pill alt">OUR MAKERS</span></div>
+          <div class="vase-wrap"><div class="vase"></div></div>
+        </div>
+        <div class="products">
+          <div class="prod"><img src="../assets/images/proj/ceramics.webp"><div>Stoneware set <span>$84</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics2.webp"><div>Indigo plate <span>$38</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics.webp" style="object-position:right center"><div>Sand cup <span>$26</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics2.webp" style="object-position:left center"><div>Moon bowl <span>$42</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics2.webp" style="object-position:center 80%"><div>Glaze tray <span>$54</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics.webp" style="object-position:left center;transform:scaleX(-1)"><div>Pour-over jug <span>$68</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics.webp" style="object-position:center 70%"><div>Everyday tumbler <span>$22</span></div></div>
+          <div class="prod"><img src="../assets/images/proj/ceramics2.webp" style="object-position:right center;transform:scaleX(-1)"><div>Serve platter <span>$64</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATLAS -->
+<section class="board atlas" data-board="atlas">
+  <div class="bigword">ATLAS</div>
+  <div class="browser">
+    <div class="chrome dark"><i></i><i></i><i></i><span class="url">atlas-architecture.studio</span></div>
+    <div class="site">
+      <div class="nav"><b>ATLAS</b><div><span>WORK</span><span>STUDIO</span><span>APPROACH</span><span>JOURNAL</span></div><span>ENQUIRE ↗</span></div>
+      <div class="hero">
+        <div class="hero-img"></div>
+        <div class="hero-copy"><small>SELECTED WORK — 2019 / 2026</small><h1>Space,<br>reduced<br><span>to feeling.</span></h1><p>An architecture and interiors practice working between structure and silence. Residential, cultural and adaptive reuse.</p><div class="row"><span>VIEW ALL PROJECTS</span><span>24 — 26</span></div></div>
+      </div>
+      <div class="projects">
+        <div class="pcard"><img src="../assets/images/proj/arch.webp"><div>Harbour Museum <span>01</span></div></div>
+        <div class="pcard"><img src="../assets/images/proj/arch2.webp" style="object-position:center 70%"><div>Meridian Tower <span>02</span></div></div>
+        <div class="blackcard"><b>Form follows<br>feeling.</b><span>OUR APPROACH →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULSE -->
+<section class="board pulse" data-board="pulse">
+  <div class="bigword">Pulse</div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">pulse-club.com</span></div>
+    <div class="site">
+      <div class="nav"><b><i></i>PULSE</b><div><span>CLASSES</span><span>COACHES</span><span>SCHEDULE</span><span>MEMBERSHIPS</span></div><span>BOOK A CLASS</span></div>
+      <div class="hero">
+        <div>
+          <h1>Train with<em>intention.</em></h1>
+          <p>Strength, mobility and conditioning in 45 focused minutes. Small groups, expert coaches, zero ego.</p>
+          <span class="pill">START YOUR 7-DAY TRIAL →</span>
+        </div>
+        <div class="imgbox"><img src="../assets/images/proj/fitness.webp" alt=""><div class="float"><i></i><div><b>Weekly goal</b><span>4 of 5 sessions complete</span></div></div></div>
+      </div>
+      <div class="strip">
+        <div class="scard"><div><b>45</b><span>min sessions</span></div><i></i></div>
+        <div class="scard"><div><b>12</b><span>weekly classes</span></div><i></i></div>
+        <div class="scard"><div><b>4.9</b><span>member rating</span></div><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="pscreen">
+      <div class="notch"></div>
+      <small>MONDAY · 07:30</small>
+      <h3>Lower body<br>strength</h3>
+      <div class="pimage"><span class="live">● LIVE · 42 MIN</span></div>
+      <div class="plist">
+        <div>Strength foundations <span>Wed · 18:00</span></div>
+        <div>Mobility flow <span>Fri · 07:30</span></div>
+        <div>Conditioning sprint <span>Sat · 09:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JUNIPER -->
+<section class="board juniper" data-board="juniper">
+  <div class="bigword">Juniper</div>
+  <div class="ring"></div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">juniper-roasters.com</span></div>
+    <div class="site">
+      <div class="nav"><span>SHOP COFFEE</span><span>SUBSCRIPTIONS</span><b>JUNIPER</b><span>OUR STORY</span><span>CAFÉS</span><span>CART (0)</span></div>
+      <div class="hero">
+        <div>
+          <small>ROASTED IN SMALL BATCHES — EST. 2018</small>
+          <h1>Good mornings,<br><em>properly made.</em></h1>
+          <p>Single-origin beans, roasted fresh every Tuesday and delivered to your door within 48 hours. Traceable, seasonal, unreasonably good.</p>
+          <span class="pill">EXPLORE THIS WEEK'S ROAST →</span>
+          <div class="strip">
+            <div class="p"><div><b>Ethiopia</b><span>Jasmine · Peach</span></div><i></i></div>
+            <div class="p"><div><b>Colombia</b><span>Cocoa · Red apple</span></div><i></i></div>
+            <div class="p"><div><b>House blend</b><span>Caramel · Almond</span></div><i></i></div>
+          </div>
+        </div>
+        <div class="bags">
+          <img class="mainbag" src="../assets/images/proj/coffee.webp" alt="">
+          <img class="smallbag" src="../assets/images/proj/coffee2.webp" alt="">
+          <div class="bagtag">FREE SHIPPING<br>OVER $35</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMBER -->
+<section class="board ember" data-board="ember">
+  <div class="bigword">Ember</div>
+  <div class="glow"></div>
+  <div class="browser">
+    <div class="chrome dark"><i></i><i></i><i></i><span class="url">ember-logistics.com</span></div>
+    <div class="site">
+      <div class="copy">
+        <div class="kicker">LOGISTICS, REIMAGINED</div>
+        <h1>Every route,<br><em>under control.</em></h1>
+        <p>Real-time visibility, intelligent routing and unglamorous reliability for modern supply chains.</p>
+        <span class="pill">BOOK A DEMO →</span>
+        <div class="metric"><div><b>99.98%</b><span>On-time delivery</span></div><div><b>−22%</b><span>Fleet miles</span></div><div><b>24/7</b><span>Live visibility</span></div></div>
+      </div>
+      <div class="visual">
+        <div class="map">
+          <div class="grid"></div>
+          <svg viewBox="0 0 440 360" fill="none"><path d="M50 290 C120 260 90 180 170 170 S280 210 332 112 S390 70 400 58" stroke="#ff8a2b" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M70 70 C130 100 180 60 220 120 S300 240 360 280" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.5"/></svg>
+          <div class="dot" style="left:42px;top:280px"></div><div class="dot" style="left:160px;top:160px"></div><div class="dot b" style="left:325px;top:102px"></div><div class="dot b" style="left:350px;top:270px"></div>
+          <div class="tag" style="left:196px;top:72px"><b>Shipment #4821</b><span>On schedule · 2h 14m</span></div>
+          <div class="tag" style="left:36px;top:186px"><b>Hub · Pune</b><span>14 vehicles active</span></div>
+        </div>
+        <div class="route">
+          <div class="rcard"><small>Active shipments</small><b>1,284</b></div>
+          <div class="rcard"><small>Avg. delivery</small><b>1.8 days</b></div>
+          <div class="rcard"><small>CO₂ saved</small><b>18.6 t</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const p = new URLSearchParams(location.search).get('p') || 'aurelia';
+document.querySelectorAll('.board').forEach(b => b.classList.toggle('active', b.dataset.board === p));
+</script>
+</body>
+</html>

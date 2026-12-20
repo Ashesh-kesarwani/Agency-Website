@@ -2,7 +2,7 @@
 
 Production-ready marketing website for FOLD Studio with a complete Node.js backend.
 
-- **Frontend:** vanilla HTML, CSS and JavaScript (existing design, animations and responsiveness preserved) with database-driven portfolio, services and testimonials.
+- **Frontend:** vanilla HTML, CSS and JavaScript (existing design, animations and responsiveness preserved) with database-driven portfolio, services and testimonials. Smooth scrolling and motion use self-hosted GSAP/ScrollTrigger/SplitText/CustomEase + Lenis under `js/vendor/` (no build step, no external CDN).
 - **Backend:** Node.js, Express 5, MongoDB Atlas + Mongoose, JWT + bcrypt authentication, Cloudinary image uploads, Resend email notifications, validation, rate limiting, Helmet, CORS.
 - **Admin dashboard:** served by the backend at `/admin` — overview stats, enquiry management, portfolio/services/testimonials CRUD with image uploads and role-based access.
 - **Contact form:** stores every enquiry (name, email, phone, company, service, budget, message, date) in MongoDB and emails the studio via Resend. Includes server-side validation, honeypot spam protection, link-spam filtering and rate limiting.
@@ -45,7 +45,8 @@ Production-ready marketing website for FOLD Studio with a complete Node.js backe
 ├── js/
 │   ├── config.js           # window.FOLD_API_BASE (set for split frontend/backend deployments)
 │   ├── api.js              # Fetches public content, renders sections, submits enquiries
-│   └── app.js              # Existing animations/interactions (now an ES module awaiting content)
+│   ├── app.js              # Motion, scroll and interaction layer (ES module awaiting content)
+│   └── vendor/             # Self-hosted GSAP, ScrollTrigger, SplitText, CustomEase and Lenis
 ├── admin/                  # Admin dashboard (served by Express at /admin)
 │   ├── index.html
 │   ├── admin.css
@@ -470,6 +471,8 @@ The suite (`server/tests/api.test.js`, 21 tests) spins up an in-memory MongoDB v
 - upload validation, unconfigured Cloudinary handling
 - static/admin asset serving and privacy of server files
 - logout cookie clearing
+
+Frontend/motion integration: GSAP + ScrollTrigger + SplitText + CustomEase and Lenis (1.2s smooth scroll) are loaded from the self-hosted `js/vendor/` scripts, so the existing `script-src 'self'` CSP needs no changes. Animations respect `prefers-reduced-motion` (preloader, reveals and smooth scrolling fall back to static content). GSAP is © GreenSock and is subject to its standard license; Lenis is MIT-licensed.
 
 End-to-end browser checks (Selenium, not required to run) verified the full flow: homepage DB rendering, existing animations, form validation + submission persisted to the admin, admin login, all CRUD flows, live frontend updates, logout, mobile layout and static fallback.
 

@@ -38,7 +38,7 @@
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
-html.lenis-active{scroll-behavior:auto}
+html.lenis,html.lenis-active{scroll-behavior:auto}
 body{
   font-family:var(--sans);
   font-size:clamp(15px,1.08vw,17px);
@@ -71,7 +71,7 @@ main{position:relative;z-index:1}
 
 /* ---------- shared typography animation ---------- */
 .line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-.line__text{display:inline-block;transform:translate3d(0,114%,0);transition:transform 1.25s var(--ease-out);will-change:transform}
+.line__text{display:inline-block;transform:translate3d(0,114%,0);transition:transform .6s var(--ease-soft);will-change:transform}
 .line.is-inview .line__text,[data-reveal].is-inview .line__text,.work__title.is-inview .line__text{transform:translate3d(0,0,0)}
 [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--ease-out) var(--d,0s),transform 1.05s var(--ease-out) var(--d,0s)}
 [data-reveal].is-inview{opacity:1;transform:none}
@@ -499,8 +499,8 @@ body.is-loaded .hero__card{opacity:1;transform:none}
 .testimonials__sticky{position:relative;height:100%;overflow:hidden;isolation:isolate}
 .t-slide{position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .9s var(--ease-out),visibility .9s;z-index:1}
 .t-slide.is-active{visibility:visible;opacity:1;pointer-events:auto;z-index:2}
-.t-slide__bg{position:absolute;inset:0;background-size:cover;background-position:center 28%;filter:saturate(.55) contrast(1.06) brightness(.74);transform:scale(1.12);transition:transform 2.4s var(--ease-out)}
-.t-slide.is-active .t-slide__bg{transform:scale(1.02)}
+.t-slide__bg{position:absolute;inset:0;background-size:cover;background-position:center 28%;filter:saturate(.55) contrast(1.06) brightness(.74);transform:scale(1.2);transition:transform 1.2s var(--ease-soft)}
+.t-slide.is-active .t-slide__bg{transform:scale(1)}
 .t-slide__shade{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,7,7,.9) 0%,rgba(8,7,7,.72) 38%,rgba(8,7,7,.28) 72%,rgba(8,7,7,.5) 100%),
   linear-gradient(180deg,rgba(8,7,7,.55) 0%,transparent 26%,rgba(8,7,7,.72) 100%)}
@@ -695,7 +695,7 @@ body.is-loaded .hero__card{opacity:1;transform:none}
   .mobile-menu{
     position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;justify-content:space-between;padding:5.4rem 1.2rem 1.6rem;
     background:var(--red);color:var(--white);overflow-y:auto;
-    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease-in-out),visibility .8s;
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .65s var(--ease-out),visibility .65s;
   }
   .mobile-menu.is-open{clip-path:inset(0 0 0 0);visibility:visible}
   .mobile-menu__top{position:absolute;left:1.2rem;right:1.2rem;top:1.2rem;display:flex;align-items:center;justify-content:space-between}
@@ -961,7 +961,7 @@ body.is-loaded .hero__card{opacity:1;transform:none}
 
 /* data-split word reveal */
 [data-split] .split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-[data-split] .split-word__in{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1.05s var(--ease-out);transition-delay:calc(var(--i,0) * 24ms);will-change:transform}
+[data-split] .split-word__in{display:inline-block;transform:translate3d(0,112%,0);transition:transform .6s var(--ease-soft);transition-delay:calc(var(--i,0) * 24ms);will-change:transform}
 [data-split].is-inview .split-word__in{transform:translate3d(0,0,0)}
 
 /* stat digit scrollers */
@@ -1061,6 +1061,39 @@ body.is-loaded .hero__card{opacity:1;transform:none}
   .cursor{display:none!important}
 }
 
+
+/* ==========================================================================
+   REFERENCE MOTION HOOKS — nav / menu / locations transitions
+   ========================================================================== */
+/* GSAP handles the preloader exit once the motion stack is active (single timeline) */
+html.motion-ready .preloader{transition:none}
+html.motion-ready body.is-loaded .preloader{clip-path:inset(0 0 0 0)}
+html.motion-ready .ticker__track{animation:none}
+@media (max-width:1023px){
+  html.motion-ready .ticker__track{animation:none}
+}
+/* fixed nav dual-text hover swap */
+.nav-swap{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.2}
+.nav-swap__a,.nav-swap__b{display:block;transition:transform .4s var(--ease-out)}
+.nav-swap__b{position:absolute;left:0;top:0;transform:translate3d(0,110%,0)}
+.nav-mini a:hover .nav-swap__a,.nav-mini a:focus-visible .nav-swap__a{transform:translate3d(0,-110%,0)}
+.nav-mini a:hover .nav-swap__b,.nav-mini a:focus-visible .nav-swap__b{transform:translate3d(0,0,0)}
+
+/* mobile menu link inner wrapper keeps the sup/text baseline alignment */
+.mobile-menu__nav a .mm-link__in{display:inline-flex;align-items:baseline;gap:.8rem}
+
+/* locations title / description line masks + crossfading backgrounds */
+.locations__title,.locations__desc{overflow:hidden}
+.loc-title-in{display:inline-block;width:100%;will-change:transform}
+.loc-desc-in{display:block;will-change:transform}
+.locations__bg img{position:absolute;inset:0;will-change:transform,opacity;transition:none}
+.service-item.is-active .service-row__name{will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  .nav-swap__a,.nav-swap__b,.nav-swap__b{transform:none!important}
+  .nav-swap__b{display:none}
+  .loc-title-in,.loc-desc-in{transform:none!important}
+}
 
 /* ==========================================================================
    BACKEND INTEGRATION STATES (kept visually consistent with existing design)

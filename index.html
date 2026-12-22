@@ -12,9 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InterTight-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/images/hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
-  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.line__text{transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important}.about__sticky{position:relative!important;height:auto!important;min-height:100vh}.about__panel{position:relative!important;width:100%!important;height:auto!important;transform:none!important;opacity:1!important;left:0;padding:6rem 1rem}.about__visual{display:none}.about__headline{display:none}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
+  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.line__text{transform:none!important}.hero__inner,.hero__bottom,.hero__sea-wrap{opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important}.about__sticky{position:relative!important;height:auto!important;min-height:100vh}.about__panel{position:relative!important;width:100%!important;height:auto!important;transform:none!important;opacity:1!important;left:0;padding:6rem 1rem}.about__visual{display:none}.about__headline{display:none}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
 </head>
 <body class="is-loading">
 
@@ -104,50 +103,28 @@
   <main id="main">
 
     <!-- ================= HERO ================= -->
-    <section class="hero" id="intro" data-nav="dark">
-      <div class="hero__media" aria-hidden="true">
-        <img src="assets/images/hero.webp" alt="" width="2200" height="1238" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero__shade" aria-hidden="true"></div>
+    <section class="hero" id="intro" data-nav="dark" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__grain" aria-hidden="true"></div>
 
       <div class="hero__inner">
         <p class="hero__eyebrow line"><span class="line__text">Independent web design &amp; development studio — since 2019</span></p>
-        <h1 class="hero__title" aria-label="FOLD — where design becomes growth">
+        <h1 class="hero__title" id="heroTitle" aria-label="FOLD — where design becomes growth">
           <span class="line"><span class="line__text">FOLD — WHERE DESIGN</span></span>
           <span class="line"><span class="line__text">BECOMES GROWTH.</span></span>
         </h1>
-        <div class="hero__sub line">
-          <p class="line__text">Strategy, design and engineering for brands that refuse to blend in.</p>
+      </div>
+
+      <div class="hero__sea-wrap">
+        <canvas class="hero__sea" id="heroSea" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__desc">Strategy, design and engineering for brands that refuse to blend in.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#contact"><span>Start a project</span><svg><use href="#arrow-ne"/></svg></a>
+          <a class="btn btn--outline" href="#services"><span>Explore our services</span><svg><use href="#arrow-ne"/></svg></a>
         </div>
-      </div>
-
-      <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-ring"><svg viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span>
-        <span class="hero__scroll-label">SCROLL TO EXPLORE</span>
-      </div>
-
-      <div class="hero__logo" aria-hidden="true">
-        <svg><use href="#f-mark"/></svg>
-      </div>
-
-      <aside class="hero__card" aria-label="Full-cycle web development services">
-        <div class="hero__card-top">
-          <p class="serif">Full-cycle web <br>development services</p>
-          <svg class="hero__card-mark" aria-hidden="true"><use href="#f-mark"/></svg>
-        </div>
-        <ul class="hero__card-list">
-          <li><a href="#services" data-service-jump="0"><span>Design</span><svg><use href="#arrow-ne"/></svg></a></li>
-          <li><a href="#services" data-service-jump="8"><span>UI/UX</span><svg><use href="#arrow-ne"/></svg></a></li>
-          <li><a href="#services" data-service-jump="1"><span>Develop</span><svg><use href="#arrow-ne"/></svg></a></li>
-          <li><a href="#services" data-service-jump="3"><span>Shopify</span><svg><use href="#arrow-ne"/></svg></a></li>
-          <li><a href="#services" data-service-jump="4"><span>WordPress</span><svg><use href="#arrow-ne"/></svg></a></li>
-        </ul>
-      </aside>
-
-      <div class="hero__curtain" aria-hidden="true">
-        <figure class="hero__curtain-main"><img src="assets/images/about-main.webp" alt="" width="1500" height="1125"></figure>
-        <figure class="hero__curtain-detail"><img src="assets/images/about-detail.webp" alt="" width="1000" height="750"></figure>
       </div>
     </section>
 
@@ -944,6 +921,7 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/hero-sea.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

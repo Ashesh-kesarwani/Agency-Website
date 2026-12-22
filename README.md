@@ -2,7 +2,7 @@
 
 Production-ready marketing website for FOLD Studio with a complete Node.js backend.
 
-- **Frontend:** vanilla HTML, CSS and JavaScript (existing design, animations and responsiveness preserved) with database-driven portfolio, services and testimonials. Smooth scrolling and motion use self-hosted GSAP/ScrollTrigger/SplitText/CustomEase + Lenis under `js/vendor/` (no build step, no external CDN).
+- **Frontend:** vanilla HTML, CSS and JavaScript (existing design, animations and responsiveness preserved) with database-driven portfolio, services and testimonials. Smooth scrolling and motion use self-hosted GSAP/ScrollTrigger/SplitText/CustomEase + Lenis under `js/vendor/` (no build step, no external CDN). The hero renders a Canvas 2D vignette voxel sea with a mirrored headline reflection and pointer/touch ripples (`js/hero-sea.js`, DPR-aware, reduced-motion static fallback).
 - **Backend:** Node.js, Express 5, MongoDB Atlas + Mongoose, JWT + bcrypt authentication, Cloudinary image uploads, Resend email notifications, validation, rate limiting, Helmet, CORS.
 - **Admin dashboard:** served by the backend at `/admin` — overview stats, enquiry management, portfolio/services/testimonials CRUD with image uploads and role-based access.
 - **Contact form:** stores every enquiry (name, email, phone, company, service, budget, message, date) in MongoDB and emails the studio via Resend. Includes server-side validation, honeypot spam protection, link-spam filtering and rate limiting.
@@ -45,6 +45,7 @@ Production-ready marketing website for FOLD Studio with a complete Node.js backe
 ├── js/
 │   ├── config.js           # window.FOLD_API_BASE (set for split frontend/backend deployments)
 │   ├── api.js              # Fetches public content, renders sections, submits enquiries
+│   ├── hero-sea.js         # Canvas voxel sea (mirrored headline + idle/pointer ripples)
 │   ├── app.js              # Motion, scroll and interaction layer (ES module awaiting content)
 │   └── vendor/             # Self-hosted GSAP, ScrollTrigger, SplitText, CustomEase and Lenis
 ├── admin/                  # Admin dashboard (served by Express at /admin)

@@ -1126,7 +1126,6 @@ if (document.fonts && document.fonts.ready) {
      SCROLL-DRIVEN FX
      ------------------------------------------------------------------ */
   const heroSection = $('#intro');
-  const heroImg = $('.hero__media img');
   const about = $('#about'), aboutSticky = $('.about__sticky');
   const impact = $('#impact'), impactSticky = $('.impact__sticky');
   const why = $('#why'), whySticky = $('.why__sticky');
@@ -1169,19 +1168,13 @@ if (document.fonts && document.fonts.ready) {
     const H = vh();
     const desktop = window.matchMedia('(min-width: 901px)').matches;
 
-    // Hero curtain wipe + content fade
+    // Hero content fade + baked voxel-sea progress hook
     if (heroSection) {
       const hp = clamp(y / H);
       const cf = smoothstep(0.08, 0.55, hp);
       heroSection.style.setProperty('--heroP', hp.toFixed(3));
       heroSection.style.setProperty('--heroFade', reduced ? '0' : cf.toFixed(3));
       heroSection.style.setProperty('--curtainClip', reduced ? '100%' : ((1 - smoothstep(0.18, 0.98, hp)) * 100).toFixed(2) + '%');
-    }
-
-    // Hero image parallax
-    if (heroImg) {
-      if (reduced) heroImg.style.transform = '';
-      else heroImg.style.transform = `translate3d(0, calc(-4% + ${(Math.min(y, H) * 0.12).toFixed(1)}px), 0)`;
     }
 
     // Studio image parallax

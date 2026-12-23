@@ -278,6 +278,7 @@ if (document.fonts && document.fonts.ready) {
   }, { passive: true });
 
   window.addEventListener('resize', () => {
+    measureAbout();
     syncScrollState();
     scheduleFX();
   });
@@ -1127,6 +1128,8 @@ if (document.fonts && document.fonts.ready) {
      ------------------------------------------------------------------ */
   const heroSection = $('#intro');
   const about = $('#about'), aboutSticky = $('.about__sticky');
+  const aboutPortalCard = $('[data-about-card]');
+  const aboutReveal = $('.about__reveal');
   const impact = $('#impact'), impactSticky = $('.impact__sticky');
   const why = $('#why'), whySticky = $('.why__sticky');
   const whyHeadline = $('[data-why-headline]');
@@ -1157,6 +1160,70 @@ if (document.fonts && document.fonts.ready) {
   ].filter(s => s.el);
   let lastNav = null, lastWhyIdx = -1, lastProcessIdx = -1;
   let fxRaf = null;
+
+  /* ABOUT US — scroll-linked transition helpers.
+     Stages are driven by a ScrollTrigger scrub (with a manual scroll fallback):
+     0–25% line → curtain, 25–65% portal zoom, 65–75% statement, 75–100% reveal. */
+  let aboutPortalMax = 5;
+  let aboutST = null;
+
+  function measureAbout() {
+    if (!aboutPortalCard || !aboutSticky) return;
+    const cw = aboutPortalCard.offsetWidth;
+    const ch = aboutPortalCard.offsetHeight;
+    if (cw > 0 && ch > 0) {
+      const viewH = aboutSticky.clientHeight || vh();
+      aboutPortalMax = Math.max(window.innerWidth / cw, viewH / ch) * 1.045;
+    }
+  }
+
+  function clearAboutProgress() {
+    if (!aboutSticky) return;
+    ['--lineH', '--lineO', '--curtainX', '--portalO', '--portalScale', '--statementO', '--revealInset'].forEach(k => aboutSticky.style.removeProperty(k));
+    aboutSticky.classList.remove('is-revealed');
+    if (aboutReveal) aboutReveal.inert = false;
+  }
+
+  function applyAboutProgress(rawP) {
+    if (!aboutSticky) return;
+    const p = clamp(rawP);
+    const lineH = smoothstep(0, 0.11, p);
+    const lineO = 1 - smoothstep(0.11, 0.16, p);
+    const curtainX = smoothstep(0.11, 0.25, p);
+    const portalO = smoothstep(0.235, 0.27, p);
+    const zoomT = clamp((p - 0.25) / 0.40);
+    const portalScale = 0.55 + (Math.max(aboutPortalMax, 1.6) - 0.55) * zoomT;
+    const statementO = smoothstep(0.63, 0.68, p);
+    const revealT = clamp((p - 0.75) / 0.25);
+    const inset = (1 - revealT) * 50;
+    const st = aboutSticky.style;
+    st.setProperty('--lineH', lineH.toFixed(4));
+    st.setProperty('--lineO', lineO.toFixed(3));
+    st.setProperty('--curtainX', curtainX.toFixed(4));
+    st.setProperty('--portalO', portalO.toFixed(3));
+    st.setProperty('--portalScale', portalScale.toFixed(4));
+    st.setProperty('--statementO', statementO.toFixed(3));
+    st.setProperty('--revealInset', inset.toFixed(3) + '%');
+    aboutSticky.classList.toggle('is-revealed', revealT > 0.985);
+    if (aboutReveal) aboutReveal.inert = revealT <= 0.985;
+  }
+
+  function initAboutMotion() {
+    clearAboutProgress();
+    measureAbout();
+    if (motionOk && about && aboutSticky && window.ScrollTrigger) {
+      aboutST = window.ScrollTrigger.create({
+        trigger: about,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.3,
+        onUpdate: self => applyAboutProgress(self.progress),
+        onRefresh: () => { measureAbout(); if (aboutST) applyAboutProgress(aboutST.progress); }
+      });
+      applyAboutProgress(aboutST.progress || 0);
+    }
+  }
+  initAboutMotion();
 
   function scheduleFX() {
     if (fxRaf !== null) return;
@@ -1190,30 +1257,14 @@ if (document.fonts && document.fonts.ready) {
       });
     }
 
-    // ABOUT pinned experience
+    // ABOUT pinned transition (ScrollTrigger drives it when available; manual fallback otherwise)
     if (about && aboutSticky) {
-      if (desktop && !reduced) {
+      if (reduced) {
+        clearAboutProgress();
+      } else if (!aboutST) {
         const r = about.getBoundingClientRect();
         const travel = Math.max(1, r.height - H);
-        const p = clamp(-r.top / travel);
-        const mainY = -p * 46;
-        const mainS = 1 + p * 0.055;
-        const detY = 86 - p * 150;
-        const detS = 0.94 + smoothstep(0.04, 0.7, p) * 0.15;
-        const headO = smoothstep(0.045, 0.19, p);
-        const panelP = smoothstep(0.46, 0.72, p);
-        const panelText = smoothstep(0.66, 0.85, p);
-        const st = aboutSticky.style;
-        st.setProperty('--imgMainY', mainY.toFixed(1));
-        st.setProperty('--imgMainScale', mainS.toFixed(3));
-        st.setProperty('--imgDetailY', detY.toFixed(1));
-        st.setProperty('--imgDetailScale', detS.toFixed(3));
-        st.setProperty('--headlineO', headO.toFixed(3));
-        st.setProperty('--panelP', panelP.toFixed(3));
-        st.setProperty('--panelTextO', panelText.toFixed(3));
-        st.setProperty('--visualO', (1 - smoothstep(0.82, 1, p) * 0.25).toFixed(3));
-      } else {
-        ['--imgMainY', '--imgMainScale', '--imgDetailY', '--imgDetailScale', '--headlineO', '--panelP', '--panelTextO', '--visualO'].forEach(k => aboutSticky.style.removeProperty(k));
+        applyAboutProgress(clamp(-r.top / travel));
       }
     }
 

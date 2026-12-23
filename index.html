@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/InterTight-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.line__text{transform:none!important}.hero__inner,.hero__bottom,.hero__sea-wrap{opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important}.about__sticky{position:relative!important;height:auto!important;min-height:100vh}.about__panel{position:relative!important;width:100%!important;height:auto!important;transform:none!important;opacity:1!important;left:0;padding:6rem 1rem}.about__visual{display:none}.about__headline{display:none}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
+  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.line__text{transform:none!important}.hero__inner,.hero__bottom,.hero__sea-wrap{opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important}.about__sticky{position:relative!important;height:auto!important;min-height:0!important}.about__line,.about__curtain,.about__portal,.about__statement{display:none!important}.about__reveal{position:relative!important;inset:auto!important;clip-path:none!important;background:var(--black);pointer-events:auto!important}.about__editorial{position:relative!important;inset:auto!important;height:auto!important;min-height:100vh;opacity:1!important;transform:none!important}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
 </head>
 <body class="is-loading">
 
@@ -128,55 +128,60 @@
       </div>
     </section>
 
-    <!-- ================= ABOUT (red scroll experience) ================= -->
+    <!-- ================= ABOUT US — scroll-linked transition ================= -->
     <section class="about" id="about" data-nav="light" aria-labelledby="aboutTitle">
       <div class="about__sticky">
-        <div class="about__visual" aria-hidden="true">
-          <figure class="about__img about__img--main" data-about-imgmain>
-            <img src="assets/images/about-main.webp" alt="Top-down view of a workspace with desktop, laptop and mobile website layouts" width="1500" height="1125">
-          </figure>
-          <figure class="about__img about__img--detail" data-about-imgdetail>
-            <img src="assets/images/about-detail.webp" alt="Designer sketching website wireframes on a tablet" width="1000" height="750" loading="lazy">
-            <img src="assets/images/studio-1.webp" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
-            <img src="assets/images/studio-2.webp" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
-          </figure>
+        <div class="about__line" aria-hidden="true"></div>
+        <div class="about__curtain" aria-hidden="true"></div>
+
+        <div class="about__portal" aria-hidden="true">
+          <div class="about__portal-stack">
+            <div class="about__portal-layer about__portal-layer--1">
+              <img src="assets/images/about-main.webp" alt="" width="1500" height="1125">
+              <div class="about__portal-layer about__portal-layer--2">
+                <img src="assets/images/about-detail.webp" alt="" width="1000" height="750">
+                <div class="about__portal-layer about__portal-layer--3">
+                  <img src="assets/images/studio-1.webp" alt="" width="1000" height="750">
+                  <div class="about__portal-layer about__portal-layer--4">
+                    <img src="assets/images/studio-2.webp" alt="" width="1000" height="750">
+                    <div class="about__portal-card" data-about-card>
+                      <svg><use href="#f-mark"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="about__split" aria-hidden="true">
-          <div class="about__split-left">
-            <span>WE DESIGN &amp;</span>
-            <span>BUILD WEBSITES</span>
-            <span>THAT TURN</span>
+        <div class="about__statement" aria-hidden="true">
+          <div class="about__statement-meta">
+            <span class="label">FOLD® — DIGITAL STUDIO</span>
+            <span class="label">[ EST. 2019 ]</span>
           </div>
-          <div class="about__split-right">
-            <span>ATTENTION INTO</span>
-            <span>MEASURABLE</span>
-            <span><em>GROWTH.</em></span>
-          </div>
+          <p class="about__statement-headline">WE TURN ATTENTION INTO <em class="serif">MEASURABLE GROWTH.</em></p>
+          <p class="about__statement-desc">Fast, beautiful websites built to earn attention — and turn it into growth for ambitious brands.</p>
         </div>
-        <h2 class="sr-only" id="aboutTitle">We design and build websites that turn attention into measurable growth.</h2>
 
-        <div class="about__panel" data-about-panel>
-          <div class="about__panel-inner">
-            <div class="about__panel-meta">
+        <div class="about__reveal">
+          <div class="about__editorial">
+            <div class="about__editorial-top">
+              <span class="label">ABOUT</span>
               <span class="label">ABOUT FOLD — EST. 2019</span>
               <span class="label">[ 02 / 07 ]</span>
             </div>
-            <div class="about__panel-mobile-title" aria-hidden="true">
-              <span>WE DESIGN &amp; BUILD</span><span>WEBSITES THAT TURN</span><span>ATTENTION INTO</span><span><em>GROWTH.</em></span>
+            <div class="about__editorial-main">
+              <h2 class="about__editorial-title" id="aboutTitle">We’re an independent digital studio for ambitious brands. We turn complex ideas into fast, beautiful websites that earn attention — and turn it into <em>growth.</em></h2>
+              <div class="about__editorial-side">
+                <p class="about__editorial-body">Strategy, UI/UX design and full-stack development live under one roof. That means fewer hand-offs, sharper thinking and a finished product that performs as well as it looks — on every screen, in every market.</p>
+                <a class="btn btn--outline" href="#services"><span>Explore our services</span><svg><use href="#arrow-ne"/></svg></a>
+              </div>
             </div>
-            <p class="about__statement serif">We’re an independent digital studio for ambitious brands. We turn complex ideas into fast, beautiful websites that earn attention — and turn it into <em>growth.</em></p>
-            <p class="about__body">Strategy, UI/UX design and full-stack development live under one roof. That means fewer hand-offs, sharper thinking and a finished product that performs as well as it looks — on every screen, in every market.</p>
-            <div class="about__panel-cta">
-              <a class="btn btn--dark" href="#services"><span>Explore our services</span><svg><use href="#arrow-ne"/></svg></a>
+            <div class="about__editorial-foot">
               <span class="label">DESIGN · DEVELOPMENT · GROWTH</span>
+              <span class="label">WORKING WORLDWIDE</span>
             </div>
           </div>
-        </div>
-
-        <div class="about__caption" aria-hidden="true">
-          <span class="label">FOLD® / DIGITAL STUDIO</span>
-          <span class="label">[ EST. 2019 — WORKING WORLDWIDE ]</span>
         </div>
       </div>
     </section>

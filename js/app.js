@@ -278,7 +278,6 @@ if (document.fonts && document.fonts.ready) {
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    measureAbout();
     syncScrollState();
     scheduleFX();
   });
@@ -1138,7 +1137,6 @@ if (document.fonts && document.fonts.ready) {
      ------------------------------------------------------------------ */
   const heroSection = $('#intro');
   const about = $('#about'), aboutSticky = $('.about__sticky');
-  const aboutPortalCard = $('[data-about-card]');
   const aboutReveal = $('.about__reveal');
   const impact = $('#impact'), impactSticky = $('.impact__sticky');
   const why = $('#why'), whySticky = $('.why__sticky');
@@ -1174,25 +1172,13 @@ if (document.fonts && document.fonts.ready) {
 
   /* ABOUT US — scroll-linked transition helpers.
      Stages are driven by a ScrollTrigger scrub (with a manual scroll fallback):
-     0–25% line → curtain, 25–57% portal zoom (card capped at ~50% viewport),
-     57–60% hold, 60–69% cross-fade to statement, 72–75% text clears, 75–100% reveal. */
-  let aboutPortalMax = 2.2;
+     0–25% line → full-screen curtain, then stacked full-screen clip-path wipes:
+     image 1 → image 2 → image 3 → statement → final editorial reveal. */
   let aboutST = null;
-
-  function measureAbout() {
-    if (!aboutPortalCard || !aboutSticky) return;
-    const cw = aboutPortalCard.offsetWidth;
-    const ch = aboutPortalCard.offsetHeight;
-    if (cw > 0 && ch > 0) {
-      const viewH = vh();
-      // Cap the final F card inside ~50% of the viewport; never let it fill the screen.
-      aboutPortalMax = Math.min(window.innerWidth / cw, viewH / ch) * 0.52;
-    }
-  }
 
   function clearAboutProgress() {
     if (!aboutSticky) return;
-    ['--lineH', '--lineO', '--curtainX', '--portalO', '--portalScale', '--statementO', '--statementTextO', '--revealInset'].forEach(k => aboutSticky.style.removeProperty(k));
+    ['--lineH', '--lineO', '--curtainX', '--slide1Clip', '--slide2Clip', '--slide3Clip', '--statementClip', '--revealClip'].forEach(k => aboutSticky.style.removeProperty(k));
     aboutSticky.classList.remove('is-revealed');
     if (aboutReveal) aboutReveal.inert = false;
   }
@@ -1203,31 +1189,27 @@ if (document.fonts && document.fonts.ready) {
     const lineH = smoothstep(0, 0.11, p);
     const lineO = 1 - smoothstep(0.11, 0.16, p);
     const curtainX = smoothstep(0.11, 0.25, p);
-    const portalIn = smoothstep(0.25, 0.30, p);
-    const portalOut = smoothstep(0.60, 0.69, p);
-    const portalO = portalIn * (1 - portalOut);
-    const zoomT = clamp((p - 0.25) / 0.32);
-    const portalScale = 0.55 + (Math.max(aboutPortalMax, 1.6) - 0.55) * zoomT;
-    const statementO = smoothstep(0.60, 0.69, p);
-    const statementTextO = 1 - smoothstep(0.72, 0.75, p);
-    const revealT = clamp((p - 0.75) / 0.25);
-    const inset = (1 - revealT) * 50;
+    const wipe1 = smoothstep(0.25, 0.37, p);
+    const wipe2 = smoothstep(0.37, 0.49, p);
+    const wipe3 = smoothstep(0.49, 0.61, p);
+    const wipeStatement = smoothstep(0.61, 0.73, p);
+    const wipeReveal = smoothstep(0.73, 0.92, p);
+    const clip = t => ((1 - t) * 50).toFixed(3) + '%';
     const st = aboutSticky.style;
     st.setProperty('--lineH', lineH.toFixed(4));
     st.setProperty('--lineO', lineO.toFixed(3));
     st.setProperty('--curtainX', curtainX.toFixed(4));
-    st.setProperty('--portalO', portalO.toFixed(3));
-    st.setProperty('--portalScale', portalScale.toFixed(4));
-    st.setProperty('--statementO', statementO.toFixed(3));
-    st.setProperty('--statementTextO', statementTextO.toFixed(3));
-    st.setProperty('--revealInset', inset.toFixed(3) + '%');
-    aboutSticky.classList.toggle('is-revealed', revealT > 0.985);
-    if (aboutReveal) aboutReveal.inert = revealT <= 0.985;
+    st.setProperty('--slide1Clip', clip(wipe1));
+    st.setProperty('--slide2Clip', clip(wipe2));
+    st.setProperty('--slide3Clip', clip(wipe3));
+    st.setProperty('--statementClip', clip(wipeStatement));
+    st.setProperty('--revealClip', clip(wipeReveal));
+    aboutSticky.classList.toggle('is-revealed', wipeReveal > 0.995);
+    if (aboutReveal) aboutReveal.inert = wipeReveal <= 0.995;
   }
 
   function initAboutMotion() {
     clearAboutProgress();
-    measureAbout();
     if (motionOk && about && aboutSticky && window.ScrollTrigger) {
       aboutST = window.ScrollTrigger.create({
         trigger: about,
@@ -1235,7 +1217,7 @@ if (document.fonts && document.fonts.ready) {
         end: 'bottom bottom',
         scrub: 0.3,
         onUpdate: self => applyAboutProgress(self.progress),
-        onRefresh: () => { measureAbout(); if (aboutST) applyAboutProgress(aboutST.progress); }
+        onRefresh: () => { if (aboutST) applyAboutProgress(aboutST.progress); }
       });
       applyAboutProgress(aboutST.progress || 0);
     }

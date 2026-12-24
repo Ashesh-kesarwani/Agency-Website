@@ -283,11 +283,21 @@ if (document.fonts && document.fonts.ready) {
     scheduleFX();
   });
 
+  function scrollTarget(el) {
+    if (!el) return 0;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    // The overlapped About transition lands on its fully revealed editorial state.
+    if (el.id === 'about' && !reduced && el.offsetHeight > window.innerHeight + 10) {
+      return top + el.offsetHeight - window.innerHeight;
+    }
+    return top;
+  }
+
   function goTo(el) {
     if (!el) return;
-    const dest = clamp(el.getBoundingClientRect().top + window.scrollY, 0, Math.max(maxScroll(), el.getBoundingClientRect().top + window.scrollY));
+    const dest = clamp(scrollTarget(el), 0, maxScroll());
     if (lenis) {
-      lenis.scrollTo(el, { duration: 1.2, force: true });
+      lenis.scrollTo(dest, { duration: 1.2, force: true });
     } else {
       window.scrollTo({ top: dest, behavior: reduced ? 'auto' : 'smooth' });
     }
@@ -1159,12 +1169,14 @@ if (document.fonts && document.fonts.ready) {
     { el: $('#footer'), dark: false }
   ].filter(s => s.el);
   let lastNav = null, lastWhyIdx = -1, lastProcessIdx = -1;
+  let heroSeaStopped = false;
   let fxRaf = null;
 
   /* ABOUT US — scroll-linked transition helpers.
      Stages are driven by a ScrollTrigger scrub (with a manual scroll fallback):
-     0–25% line → curtain, 25–65% portal zoom, 65–75% statement, 75–100% reveal. */
-  let aboutPortalMax = 5;
+     0–25% line → curtain, 25–57% portal zoom (card capped at ~50% viewport),
+     57–60% hold, 60–69% cross-fade to statement, 72–75% text clears, 75–100% reveal. */
+  let aboutPortalMax = 2.2;
   let aboutST = null;
 
   function measureAbout() {
@@ -1172,14 +1184,15 @@ if (document.fonts && document.fonts.ready) {
     const cw = aboutPortalCard.offsetWidth;
     const ch = aboutPortalCard.offsetHeight;
     if (cw > 0 && ch > 0) {
-      const viewH = aboutSticky.clientHeight || vh();
-      aboutPortalMax = Math.max(window.innerWidth / cw, viewH / ch) * 1.045;
+      const viewH = vh();
+      // Cap the final F card inside ~50% of the viewport; never let it fill the screen.
+      aboutPortalMax = Math.min(window.innerWidth / cw, viewH / ch) * 0.52;
     }
   }
 
   function clearAboutProgress() {
     if (!aboutSticky) return;
-    ['--lineH', '--lineO', '--curtainX', '--portalO', '--portalScale', '--statementO', '--revealInset'].forEach(k => aboutSticky.style.removeProperty(k));
+    ['--lineH', '--lineO', '--curtainX', '--portalO', '--portalScale', '--statementO', '--statementTextO', '--revealInset'].forEach(k => aboutSticky.style.removeProperty(k));
     aboutSticky.classList.remove('is-revealed');
     if (aboutReveal) aboutReveal.inert = false;
   }
@@ -1190,10 +1203,13 @@ if (document.fonts && document.fonts.ready) {
     const lineH = smoothstep(0, 0.11, p);
     const lineO = 1 - smoothstep(0.11, 0.16, p);
     const curtainX = smoothstep(0.11, 0.25, p);
-    const portalO = smoothstep(0.235, 0.27, p);
-    const zoomT = clamp((p - 0.25) / 0.40);
+    const portalIn = smoothstep(0.25, 0.30, p);
+    const portalOut = smoothstep(0.60, 0.69, p);
+    const portalO = portalIn * (1 - portalOut);
+    const zoomT = clamp((p - 0.25) / 0.32);
     const portalScale = 0.55 + (Math.max(aboutPortalMax, 1.6) - 0.55) * zoomT;
-    const statementO = smoothstep(0.63, 0.68, p);
+    const statementO = smoothstep(0.60, 0.69, p);
+    const statementTextO = 1 - smoothstep(0.72, 0.75, p);
     const revealT = clamp((p - 0.75) / 0.25);
     const inset = (1 - revealT) * 50;
     const st = aboutSticky.style;
@@ -1203,6 +1219,7 @@ if (document.fonts && document.fonts.ready) {
     st.setProperty('--portalO', portalO.toFixed(3));
     st.setProperty('--portalScale', portalScale.toFixed(4));
     st.setProperty('--statementO', statementO.toFixed(3));
+    st.setProperty('--statementTextO', statementTextO.toFixed(3));
     st.setProperty('--revealInset', inset.toFixed(3) + '%');
     aboutSticky.classList.toggle('is-revealed', revealT > 0.985);
     if (aboutReveal) aboutReveal.inert = revealT <= 0.985;
@@ -1242,6 +1259,14 @@ if (document.fonts && document.fonts.ready) {
       heroSection.style.setProperty('--heroP', hp.toFixed(3));
       heroSection.style.setProperty('--heroFade', reduced ? '0' : cf.toFixed(3));
       heroSection.style.setProperty('--curtainClip', reduced ? '100%' : ((1 - smoothstep(0.18, 0.98, hp)) * 100).toFixed(2) + '%');
+      // The Hero stays sticky behind the overlapped transition; pause its canvas once covered.
+      if (window.FoldHeroSea) {
+        const shouldStop = y > H * 1.02;
+        if (shouldStop !== heroSeaStopped) {
+          heroSeaStopped = shouldStop;
+          try { shouldStop ? window.FoldHeroSea.pause() : window.FoldHeroSea.play(); } catch (err) {}
+        }
+      }
     }
 
     // Studio image parallax
@@ -1353,6 +1378,8 @@ if (document.fonts && document.fonts.ready) {
     let cur = themedSections[0];
     const probe = H * 0.42;
     for (let i = 0; i < themedSections.length; i++) {
+      // The About wrapper overlaps the Hero from scroll 0; keep Intro active until Hero is past.
+      if (about && themedSections[i].el === about && y < H * 0.9) continue;
       const r = themedSections[i].el.getBoundingClientRect();
       if (r.top <= probe) cur = themedSections[i];
     }
@@ -1387,7 +1414,7 @@ if (document.fonts && document.fonts.ready) {
   if (location.hash) {
     setTimeout(() => {
       const el = document.querySelector(location.hash);
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+      if (el) window.scrollTo(0, clamp(scrollTarget(el), 0, maxScroll()));
       syncScrollState(); scheduleFX();
     }, 1300);
   } else {

@@ -1138,6 +1138,11 @@ if (document.fonts && document.fonts.ready) {
   const heroSection = $('#intro');
   const about = $('#about'), aboutSticky = $('.about__sticky');
   const aboutReveal = $('.about__reveal');
+  const aboutSlides = $$('.clip-slide');
+  const aboutSlideImgs = aboutSlides.map(slide => $('.inner-img', slide));
+  const aboutScaleSlide = $('.scale-slide');
+  const aboutScaleLeft = $('.scale-slide-left');
+  const aboutScaleRight = $('.scale-slide-right');
   const impact = $('#impact'), impactSticky = $('.impact__sticky');
   const why = $('#why'), whySticky = $('.why__sticky');
   const whyHeadline = $('[data-why-headline]');
@@ -1172,19 +1177,70 @@ if (document.fonts && document.fonts.ready) {
 
   /* ABOUT US — scroll-linked transition helpers.
      Stages are driven by a ScrollTrigger scrub (with a manual scroll fallback):
-     0–25% line → full-screen curtain, then stacked full-screen clip-path wipes:
-     image 1 → image 2 → image 3 → statement → final editorial reveal. */
+     0–25%: red line grows over the hero, then the accent curtain expands full screen.
+     25–73%: four stacked full-screen images wipe open center-outward while their
+     inner images zoom .35 → 1 in sequence; 73–93%: editorial scales 0 → 1 with
+     its left/right columns settling into place. */
   let aboutST = null;
+  let aboutCleared = false;
+  const aboutSlideKeys = [];
+  let aboutScaleKey = '';
+  let aboutSplitKey = '';
+  const ABOUT_CLIP_CENTER = 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)';
 
   function clearAboutProgress() {
-    if (!aboutSticky) return;
-    ['--lineH', '--lineO', '--curtainX', '--slide1Clip', '--slide2Clip', '--slide3Clip', '--statementClip', '--revealClip'].forEach(k => aboutSticky.style.removeProperty(k));
+    if (!aboutSticky || aboutCleared) return;
+    aboutCleared = true;
+    ['--lineH', '--lineO', '--curtainX'].forEach(k => aboutSticky.style.removeProperty(k));
+    aboutSlides.forEach((slide, i) => {
+      slide.style.clipPath = ABOUT_CLIP_CENTER;
+      if (aboutSlideImgs[i]) aboutSlideImgs[i].style.transform = 'scale(0.35)';
+      aboutSlideKeys[i] = '0.0000';
+    });
+    if (aboutScaleSlide) aboutScaleSlide.style.transform = 'scale(0)';
+    if (aboutScaleLeft) aboutScaleLeft.style.transform = 'translate3d(-4vw, 0, 0)';
+    if (aboutScaleRight) aboutScaleRight.style.transform = 'translate3d(4vw, 0, 0)';
+    aboutScaleKey = '0.0000';
+    aboutSplitKey = '0.0000';
     aboutSticky.classList.remove('is-revealed');
     if (aboutReveal) aboutReveal.inert = false;
   }
 
+  function writeAboutSlide(i, t) {
+    const key = t.toFixed(4);
+    if (aboutSlideKeys[i] === key) return;
+    aboutSlideKeys[i] = key;
+    const slide = aboutSlides[i];
+    if (!slide) return;
+    const v = parseFloat(key);
+    const near = (50 - 50 * v).toFixed(3);
+    const far = (50 + 50 * v).toFixed(3);
+    slide.style.clipPath = `polygon(${near}% ${near}%, ${far}% ${near}%, ${far}% ${far}%, ${near}% ${far}%)`;
+    const img = aboutSlideImgs[i];
+    if (img) img.style.transform = `scale(${(0.35 + 0.65 * v).toFixed(4)})`;
+  }
+
+  function writeAboutScale(t) {
+    const key = t.toFixed(4);
+    if (aboutScaleKey === key) return;
+    aboutScaleKey = key;
+    if (aboutScaleSlide) aboutScaleSlide.style.transform = `scale(${key})`;
+  }
+
+  function writeAboutSplit(t) {
+    const key = t.toFixed(4);
+    if (aboutSplitKey === key) return;
+    aboutSplitKey = key;
+    const shift = (1 - parseFloat(key)) * 4;
+    const leftDx = shift < 0.0005 ? '0' : `-${shift.toFixed(3)}vw`;
+    const rightDx = shift < 0.0005 ? '0' : `${shift.toFixed(3)}vw`;
+    if (aboutScaleLeft) aboutScaleLeft.style.transform = `translate3d(${leftDx}, 0, 0)`;
+    if (aboutScaleRight) aboutScaleRight.style.transform = `translate3d(${rightDx}, 0, 0)`;
+  }
+
   function applyAboutProgress(rawP) {
     if (!aboutSticky) return;
+    aboutCleared = false;
     const p = clamp(rawP);
     const lineH = smoothstep(0, 0.11, p);
     const lineO = 1 - smoothstep(0.11, 0.16, p);
@@ -1192,20 +1248,22 @@ if (document.fonts && document.fonts.ready) {
     const wipe1 = smoothstep(0.25, 0.37, p);
     const wipe2 = smoothstep(0.37, 0.49, p);
     const wipe3 = smoothstep(0.49, 0.61, p);
-    const wipeStatement = smoothstep(0.61, 0.73, p);
-    const wipeReveal = smoothstep(0.73, 0.92, p);
-    const clip = t => ((1 - t) * 50).toFixed(3) + '%';
+    const wipe4 = smoothstep(0.61, 0.73, p);
+    const scaleT = smoothstep(0.73, 0.88, p);
+    const splitT = smoothstep(0.79, 0.93, p);
     const st = aboutSticky.style;
     st.setProperty('--lineH', lineH.toFixed(4));
     st.setProperty('--lineO', lineO.toFixed(3));
     st.setProperty('--curtainX', curtainX.toFixed(4));
-    st.setProperty('--slide1Clip', clip(wipe1));
-    st.setProperty('--slide2Clip', clip(wipe2));
-    st.setProperty('--slide3Clip', clip(wipe3));
-    st.setProperty('--statementClip', clip(wipeStatement));
-    st.setProperty('--revealClip', clip(wipeReveal));
-    aboutSticky.classList.toggle('is-revealed', wipeReveal > 0.995);
-    if (aboutReveal) aboutReveal.inert = wipeReveal <= 0.995;
+    writeAboutSlide(0, wipe1);
+    writeAboutSlide(1, wipe2);
+    writeAboutSlide(2, wipe3);
+    writeAboutSlide(3, wipe4);
+    writeAboutScale(scaleT);
+    writeAboutSplit(splitT);
+    const ready = splitT > 0.995;
+    aboutSticky.classList.toggle('is-revealed', ready);
+    if (aboutReveal) aboutReveal.inert = !ready;
   }
 
   function initAboutMotion() {

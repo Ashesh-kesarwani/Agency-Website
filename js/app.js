@@ -1137,12 +1137,13 @@ if (document.fonts && document.fonts.ready) {
      ------------------------------------------------------------------ */
   const heroSection = $('#intro');
   const about = $('#about'), aboutSticky = $('.about__sticky');
+  const aboutLine = $('.about__line');
+  const aboutCurtain = $('.about__curtain');
   const aboutReveal = $('.about__reveal');
+  const aboutEditorial = $('.about__editorial');
   const aboutSlides = $$('.clip-slide');
   const aboutSlideImgs = aboutSlides.map(slide => $('.inner-img', slide));
   const aboutScaleSlide = $('.scale-slide');
-  const aboutScaleLeft = $('.scale-slide-left');
-  const aboutScaleRight = $('.scale-slide-right');
   const impact = $('#impact'), impactSticky = $('.impact__sticky');
   const why = $('#why'), whySticky = $('.why__sticky');
   const whyHeadline = $('[data-why-headline]');
@@ -1175,109 +1176,159 @@ if (document.fonts && document.fonts.ready) {
   let heroSeaStopped = false;
   let fxRaf = null;
 
-  /* ABOUT US — scroll-linked transition helpers.
-     Stages are driven by a ScrollTrigger scrub (with a manual scroll fallback):
-     0–25%: red line grows over the hero, then the accent curtain expands full screen.
-     25–73%: four stacked full-screen images wipe open center-outward while their
-     inner images zoom .35 → 1 in sequence; 73–93%: editorial scales 0 → 1 with
-     its left/right columns settling into place. */
+  /* ABOUT US — pinned nested zoom-reveal timeline.
+     A GSAP timeline (scrub: 1, pin: true) drives a red backdrop strip that
+     widens to 78vw on mobile / 100vw on desktop, then four overlapping
+     clip-path image reveals (inner image scale .35 → 1 on "<", layers chained
+     with "-=0.65") and finally the red About text card. ScrollTrigger drives
+     it when available; applyAboutProgress() is the manual scroll fallback. */
   let aboutST = null;
+  let aboutTL = null;
   let aboutCleared = false;
-  const aboutSlideKeys = [];
-  let aboutScaleKey = '';
-  let aboutSplitKey = '';
-  const ABOUT_CLIP_CENTER = 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)';
+  let aboutRevealState = null;
+  const ABOUT_CLIP_START = 'inset(50% 50% 50% 50%)';
+  const ABOUT_RED_START = 'inset(0% 50% 0% 50%)';
+  const ABOUT_T = { red: 0.9, first: 0.75, step: 0.35, clip: 1, cardDur: 1.15, cardLead: 0.45, hold: 0.55 };
+  const aboutMobile = () => window.matchMedia('(max-width: 768px)').matches;
+  const aboutStage = () => aboutMobile() ? 0.78 : 1;
+  const aboutCardDims = () => aboutMobile() ? { w: 60, h: 55 } : { w: 58, h: 55 };
+  const aboutCardStart = () => ABOUT_T.first + Math.max(0, aboutSlides.length - 1) * ABOUT_T.step + ABOUT_T.clip - 0.65;
+  const aboutTotal = () => aboutCardStart() + ABOUT_T.cardDur + ABOUT_T.hold;
+  const aboutReadyTime = () => aboutCardStart() + ABOUT_T.cardDur - 0.04;
+
+  const aboutFmt = n => String(Number(n.toFixed(3)));
+
+  function aboutRedClip(t) {
+    const p = clamp(t);
+    const half = (1 - aboutStage()) * 50;
+    const insetH = aboutFmt(50 - (50 - half) * p);
+    return `inset(0% ${insetH}% 0% ${insetH}%)`;
+  }
+
+  function aboutLayerClip(t) {
+    const p = clamp(t);
+    const half = (1 - aboutStage()) * 50;
+    const insetV = aboutFmt(50 - 50 * p);
+    const insetH = aboutFmt(50 - (50 - half) * p);
+    return `inset(${insetV}% ${insetH}% ${insetV}% ${insetH}%)`;
+  }
+
+  function aboutCardClip(t) {
+    const p = clamp(t);
+    const { w, h } = aboutCardDims();
+    const targetH = (100 - w) / 2;
+    const targetV = (100 - h) / 2;
+    const insetH = aboutFmt(50 - (50 - targetH) * p);
+    const insetV = aboutFmt(50 - (50 - targetV) * p);
+    return `inset(${insetV}% ${insetH}% ${insetV}% ${insetH}%)`;
+  }
+
+  const aboutEditorialOpacity = t => smoothstep(0.38, 1, clamp(t));
+
+  function setAboutRevealed(ready) {
+    const on = !!ready;
+    if (aboutRevealState === on) return;
+    aboutRevealState = on;
+    if (aboutSticky) aboutSticky.classList.toggle('is-revealed', on);
+    if (aboutReveal) aboutReveal.inert = !on;
+  }
 
   function clearAboutProgress() {
     if (!aboutSticky || aboutCleared) return;
     aboutCleared = true;
-    ['--lineH', '--lineO', '--curtainX'].forEach(k => aboutSticky.style.removeProperty(k));
+    aboutRevealState = null;
+    if (aboutCurtain) aboutCurtain.style.opacity = '0';
+    if (aboutLine) aboutLine.style.clipPath = ABOUT_RED_START;
     aboutSlides.forEach((slide, i) => {
-      slide.style.clipPath = ABOUT_CLIP_CENTER;
+      slide.style.clipPath = ABOUT_CLIP_START;
       if (aboutSlideImgs[i]) aboutSlideImgs[i].style.transform = 'scale(0.35)';
-      aboutSlideKeys[i] = '0.0000';
     });
-    if (aboutScaleSlide) aboutScaleSlide.style.transform = 'scale(0)';
-    if (aboutScaleLeft) aboutScaleLeft.style.transform = 'translate3d(-4vw, 0, 0)';
-    if (aboutScaleRight) aboutScaleRight.style.transform = 'translate3d(4vw, 0, 0)';
-    aboutScaleKey = '0.0000';
-    aboutSplitKey = '0.0000';
-    aboutSticky.classList.remove('is-revealed');
-    if (aboutReveal) aboutReveal.inert = false;
-  }
-
-  function writeAboutSlide(i, t) {
-    const key = t.toFixed(4);
-    if (aboutSlideKeys[i] === key) return;
-    aboutSlideKeys[i] = key;
-    const slide = aboutSlides[i];
-    if (!slide) return;
-    const v = parseFloat(key);
-    const near = (50 - 50 * v).toFixed(3);
-    const far = (50 + 50 * v).toFixed(3);
-    slide.style.clipPath = `polygon(${near}% ${near}%, ${far}% ${near}%, ${far}% ${far}%, ${near}% ${far}%)`;
-    const img = aboutSlideImgs[i];
-    if (img) img.style.transform = `scale(${(0.35 + 0.65 * v).toFixed(4)})`;
-  }
-
-  function writeAboutScale(t) {
-    const key = t.toFixed(4);
-    if (aboutScaleKey === key) return;
-    aboutScaleKey = key;
-    if (aboutScaleSlide) aboutScaleSlide.style.transform = `scale(${key})`;
-  }
-
-  function writeAboutSplit(t) {
-    const key = t.toFixed(4);
-    if (aboutSplitKey === key) return;
-    aboutSplitKey = key;
-    const shift = (1 - parseFloat(key)) * 4;
-    const leftDx = shift < 0.0005 ? '0' : `-${shift.toFixed(3)}vw`;
-    const rightDx = shift < 0.0005 ? '0' : `${shift.toFixed(3)}vw`;
-    if (aboutScaleLeft) aboutScaleLeft.style.transform = `translate3d(${leftDx}, 0, 0)`;
-    if (aboutScaleRight) aboutScaleRight.style.transform = `translate3d(${rightDx}, 0, 0)`;
+    if (aboutReveal) aboutReveal.style.clipPath = ABOUT_CLIP_START;
+    if (aboutEditorial) aboutEditorial.style.opacity = '0';
+    setAboutRevealed(false);
+    if (reduced && aboutReveal) {
+      aboutReveal.inert = false;
+      if (aboutSticky) aboutSticky.classList.add('is-revealed');
+    }
   }
 
   function applyAboutProgress(rawP) {
     if (!aboutSticky) return;
     aboutCleared = false;
-    const p = clamp(rawP);
-    const lineH = smoothstep(0, 0.11, p);
-    const lineO = 1 - smoothstep(0.11, 0.16, p);
-    const curtainX = smoothstep(0.11, 0.25, p);
-    const wipe1 = smoothstep(0.25, 0.37, p);
-    const wipe2 = smoothstep(0.37, 0.49, p);
-    const wipe3 = smoothstep(0.49, 0.61, p);
-    const wipe4 = smoothstep(0.61, 0.73, p);
-    const scaleT = smoothstep(0.73, 0.88, p);
-    const splitT = smoothstep(0.79, 0.93, p);
-    const st = aboutSticky.style;
-    st.setProperty('--lineH', lineH.toFixed(4));
-    st.setProperty('--lineO', lineO.toFixed(3));
-    st.setProperty('--curtainX', curtainX.toFixed(4));
-    writeAboutSlide(0, wipe1);
-    writeAboutSlide(1, wipe2);
-    writeAboutSlide(2, wipe3);
-    writeAboutSlide(3, wipe4);
-    writeAboutScale(scaleT);
-    writeAboutSplit(splitT);
-    const ready = splitT > 0.995;
-    aboutSticky.classList.toggle('is-revealed', ready);
-    if (aboutReveal) aboutReveal.inert = !ready;
+    const t = clamp(rawP) * aboutTotal();
+    if (aboutCurtain) aboutCurtain.style.opacity = clamp(t / 0.8).toFixed(3);
+    if (aboutLine) aboutLine.style.clipPath = aboutRedClip(t / ABOUT_T.red);
+    aboutSlides.forEach((slide, i) => {
+      const start = ABOUT_T.first + i * ABOUT_T.step;
+      const p = clamp((t - start) / ABOUT_T.clip);
+      slide.style.clipPath = aboutLayerClip(p);
+      const img = aboutSlideImgs[i];
+      if (img) img.style.transform = `scale(${(0.35 + 0.65 * p).toFixed(4)})`;
+    });
+    const cp = clamp((t - aboutCardStart()) / ABOUT_T.cardDur);
+    if (aboutReveal) aboutReveal.style.clipPath = aboutCardClip(cp);
+    if (aboutEditorial) aboutEditorial.style.opacity = aboutEditorialOpacity(cp).toFixed(4);
+    setAboutRevealed(cp >= 0.96);
   }
 
   function initAboutMotion() {
     clearAboutProgress();
     if (motionOk && about && aboutSticky && window.ScrollTrigger) {
-      aboutST = window.ScrollTrigger.create({
-        trigger: about,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.3,
-        onUpdate: self => applyAboutProgress(self.progress),
-        onRefresh: () => { if (aboutST) applyAboutProgress(aboutST.progress); }
+      const syncAboutReveal = () => setAboutRevealed(aboutTL ? aboutTL.time() >= aboutReadyTime() : false);
+      aboutTL = GS.timeline({
+        defaults: { ease: 'none' },
+        onUpdate: syncAboutReveal,
+        scrollTrigger: {
+          trigger: aboutSticky,
+          start: 'top top',
+          end: () => '+=' + Math.max(1, about.offsetHeight - window.innerHeight),
+          scrub: 1,
+          pin: true,
+          pinSpacing: false,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: syncAboutReveal,
+          onRefresh: syncAboutReveal
+        }
       });
-      applyAboutProgress(aboutST.progress || 0);
+      if (aboutCurtain) {
+        aboutTL.fromTo(aboutCurtain, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+      }
+      if (aboutLine) {
+        aboutTL.fromTo(aboutLine,
+          { clipPath: ABOUT_RED_START },
+          { clipPath: () => aboutRedClip(1), duration: ABOUT_T.red, ease: 'power2.inOut' },
+          0);
+      }
+      aboutSlides.forEach((slide, i) => {
+        aboutTL.fromTo(slide,
+          { clipPath: ABOUT_CLIP_START },
+          { clipPath: () => aboutLayerClip(1), duration: ABOUT_T.clip, immediateRender: false },
+          i === 0 ? ABOUT_T.first : '-=0.65');
+        const img = aboutSlideImgs[i];
+        if (img) {
+          aboutTL.fromTo(img,
+            { scale: 0.35 },
+            { scale: 1, duration: ABOUT_T.clip, immediateRender: false },
+            '<');
+        }
+      });
+      if (aboutReveal) {
+        aboutTL.fromTo(aboutReveal,
+          { clipPath: ABOUT_CLIP_START },
+          { clipPath: () => aboutCardClip(1), duration: ABOUT_T.cardDur, immediateRender: false },
+          '-=0.65');
+      }
+      if (aboutEditorial) {
+        aboutTL.fromTo(aboutEditorial,
+          { opacity: 0 },
+          { opacity: 1, duration: ABOUT_T.cardDur - ABOUT_T.cardLead, ease: 'power1.out', immediateRender: false },
+          '-=' + (ABOUT_T.cardDur - ABOUT_T.cardLead));
+      }
+      // Hold the finished card for the final stretch before the section unpins.
+      aboutTL.to({}, { duration: ABOUT_T.hold }, '+=0');
+      aboutST = aboutTL.scrollTrigger;
+      setAboutRevealed(false);
     }
   }
   initAboutMotion();

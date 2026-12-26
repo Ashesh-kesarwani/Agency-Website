@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FOLD® — Web Design &amp; Development Studio</title>
   <meta name="description" content="FOLD is an independent web design and development studio building fast, beautiful websites, e-commerce stores and digital experiences that turn attention into growth.">
   <meta name="theme-color" content="#0a0908">
@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/InterTight-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.hero{position:relative!important}.line__text{transform:none!important}.hero__inner,.hero__bottom,.hero__sea-wrap{opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important;margin-top:0!important}.about__sticky{position:relative!important;height:auto!important;min-height:0!important}.clip-slide,.about__slide,.about__line,.about__curtain{display:none!important}.about__reveal{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;clip-path:none!important;transform:none!important;background:var(--black);pointer-events:auto!important}.scale-slide-left,.scale-slide-right{transform:none!important}.about__editorial{position:relative!important;inset:auto!important;height:auto!important;min-height:100vh;opacity:1!important;transform:none!important}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
+  <noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto!important}.hero{position:relative!important}.line__text{transform:none!important}.hero__inner,.hero__bottom,.hero__sea-wrap{opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}.about{height:auto!important;margin-top:0!important}.about__sticky{position:relative!important;height:auto!important;min-height:100svh;display:grid!important;place-items:center;padding:clamp(1rem,5vh,3rem) 1rem;background:var(--black);pointer-events:auto!important}.clip-slide,.about__slide,.about__line,.about__curtain{display:none!important}.about__reveal{position:relative!important;inset:auto!important;width:min(60rem,100%)!important;height:auto!important;clip-path:none!important;transform:none!important;opacity:1!important;visibility:visible!important;background:var(--red);pointer-events:auto!important}.scale-slide-left,.scale-slide-right{transform:none!important}.about__editorial{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:0!important;opacity:1!important;visibility:visible!important;transform:none!important;padding:clamp(1.5rem,4vw,3rem)!important}.why{height:auto!important}.why__sticky{position:relative!important;height:auto!important;min-height:100vh}.why__headline{opacity:1!important;transform:none!important}.why__features{opacity:1!important;transform:none!important}.impact{height:auto!important}.impact__sticky{position:relative!important;height:auto!important}.impact__track{transform:none!important}.impact__slide{height:auto!important;min-height:70vh}.stack__stage{position:relative!important;height:auto!important}.t-slide:first-child{opacity:1!important;visibility:visible!important}</style></noscript>
 </head>
 <body class="is-loading">
 
@@ -131,23 +131,23 @@
     <!-- ================= ABOUT US — scroll-linked transition ================= -->
     <section class="about" id="about" data-nav="light" aria-labelledby="aboutTitle">
       <div class="about__sticky">
-        <div class="about__line" aria-hidden="true"></div>
+        <div class="about__line red-line" aria-hidden="true"></div>
         <div class="about__curtain" aria-hidden="true"></div>
 
-        <div class="about__slide clip-slide n1" aria-hidden="true" style="clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);">
+        <div class="about__slide clip-slide n1" aria-hidden="true" style="clip-path: inset(50% 50% 50% 50%);">
           <img src="assets/images/about-main.webp" class="inner-img" alt="" width="1500" height="1125" style="transform: scale(0.35);">
         </div>
-        <div class="about__slide clip-slide n2" aria-hidden="true" style="clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);">
+        <div class="about__slide clip-slide n2" aria-hidden="true" style="clip-path: inset(50% 50% 50% 50%);">
           <img src="assets/images/about-detail.webp" class="inner-img" alt="" width="1000" height="750" style="transform: scale(0.35);">
         </div>
-        <div class="about__slide clip-slide n3" aria-hidden="true" style="clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);">
+        <div class="about__slide clip-slide n3" aria-hidden="true" style="clip-path: inset(50% 50% 50% 50%);">
           <img src="assets/images/studio-1.webp" class="inner-img" alt="" width="1400" height="1050" style="transform: scale(0.35);">
         </div>
-        <div class="about__slide clip-slide n4" aria-hidden="true" style="clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);">
+        <div class="about__slide clip-slide n4" aria-hidden="true" style="clip-path: inset(50% 50% 50% 50%);">
           <img src="assets/images/studio-2.webp" class="inner-img" alt="" width="1400" height="1050" style="transform: scale(0.35);">
         </div>
 
-        <div class="about__reveal scale-slide" style="transform: scale(0);">
+        <div class="about__reveal scale-slide" style="clip-path: inset(50% 50% 50% 50%);">
           <div class="about__editorial">
             <div class="about__editorial-top">
               <span class="label">ABOUT</span>

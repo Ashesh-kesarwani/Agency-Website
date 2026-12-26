@@ -26,6 +26,11 @@
   let horizon = 0, bottomY = 0;
   let baseSize = 3;
 
+  // Mobile-only reflection layout (strictly <= 768px; desktop path untouched).
+  let isMobile = false;
+  let mBandTop = 0, mBandBottom = 0, mBandH = 1;
+  const MOBILE_TEXT_SCALE = 0.58;
+
   // Per-cell projection cache (CSS pixel coordinates + world u/t).
   let gx = null, gy = null, gu = null, gt = null, gs = null, gsize = null;
 
@@ -70,6 +75,33 @@
   let visible = true;
   let lastFrame = 0;
 
+  function mobileHeadlineLines() {
+    const nodes = hero.querySelectorAll('.hero__title .line__text');
+    if (!nodes.length || !document.createRange) return null;
+    const out = [];
+    let lastTop = null;
+    for (let i = 0; i < nodes.length; i++) {
+      const textNode = nodes[i].firstChild;
+      if (!textNode || textNode.nodeType !== 3) continue;
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(textNode.nodeValue))) {
+        const range = document.createRange();
+        range.setStart(textNode, m.index);
+        range.setEnd(textNode, m.index + m[0].length);
+        const rect = range.getBoundingClientRect();
+        if (!rect || (!rect.width && !rect.height)) continue;
+        if (lastTop === null || Math.abs(rect.top - lastTop) > Math.max(2, rect.height * 0.35)) {
+          out.push([m[0]]);
+          lastTop = rect.top;
+        } else {
+          out[out.length - 1].push(m[0]);
+        }
+      }
+    }
+    return out.length ? out.map(words => words.join(' ')) : null;
+  }
+
   /* ------------------------------------------------------------------
      OFFSCREEN HEADLINE TEXT MAP
      ------------------------------------------------------------------ */
@@ -77,7 +109,8 @@
     if (!textCtx) return;
     const aspect = W / Math.max(1, H);
     let lines;
-    if (aspect < 1.5) lines = ['FOLD — WHERE', 'DESIGN BECOMES', 'GROWTH.'];
+    if (isMobile) lines = mobileHeadlineLines() || ['FOLD —', 'WHERE DESIGN', 'BECOMES', 'GROWTH.'];
+    else if (aspect < 1.5) lines = ['FOLD — WHERE', 'DESIGN BECOMES', 'GROWTH.'];
     else if (aspect < 2.5) lines = ['FOLD — WHERE', 'DESIGN BECOMES', 'GROWTH.'];
     else lines = ['FOLD — WHERE DESIGN', 'BECOMES GROWTH.'];
 
@@ -147,6 +180,68 @@
   }
 
   /* ------------------------------------------------------------------
+     MOBILE REFLECTION BAND
+     Measures the empty space between the hero headline and the bottom
+     subtitle/buttons so the reflection never overlaps either on <= 768px.
+     ------------------------------------------------------------------ */
+  function layoutTop(el) {
+    let y = 0;
+    let node = el;
+    while (node && node !== hero) {
+      y += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return y;
+  }
+
+  function measureMobileBand() {
+    const titleEl = hero.querySelector('.hero__title');
+    const bottomEl = hero.querySelector('.hero__bottom');
+    let topLimit = H * 0.44;
+    let botLimit = H * 0.80;
+    if (titleEl) {
+      const titleBottom = layoutTop(titleEl) + titleEl.offsetHeight;
+      if (titleBottom > 0 && titleBottom < H * 0.9) topLimit = titleBottom;
+    }
+    if (bottomEl) {
+      // Layout offsets ignore the hero fade transform, so resizing mid-scroll
+      // still measures the real headline / actions gap.
+      const top = layoutTop(bottomEl);
+      if (top > H * 0.2 && top < H) botLimit = top;
+    }
+    const padTop = clamp(H * 0.018, 8, 18);
+    const padBot = clamp(H * 0.022, 10, 22);
+    const avail = botLimit - padBot - (topLimit + padTop);
+    if (avail <= 24) {
+      // No clear space between headline and bottom actions (e.g. short
+      // landscape) — hide the reflection rather than overlap either.
+      mBandTop = 0;
+      mBandBottom = 0;
+      mBandH = 0;
+      return;
+    }
+    // Match the rendered headline's line aspect so the mirror reads as the
+    // same text, scaled down, with a light perspective stretch for water.
+    const refW = W * MOBILE_TEXT_SCALE;
+    const aspectH = textReady && textW ? refW * (textH / textW) : refW * 0.43;
+    const idealH = aspectH * 1.1;
+    const bandH = clamp(idealH, 48, Math.min(175, avail * 0.9));
+    const center = (topLimit + padTop + botLimit - padBot) / 2;
+    mBandH = Math.max(40, bandH);
+    mBandTop = center - mBandH / 2;
+    mBandBottom = center + mBandH / 2;
+    // Never let rounding push the band above the measured headline space.
+    if (mBandTop < topLimit + padTop) {
+      mBandTop = topLimit + padTop;
+      mBandBottom = mBandTop + mBandH;
+    }
+    if (mBandBottom > botLimit - padBot) {
+      mBandBottom = Math.max(mBandTop + 32, botLimit - padBot);
+      mBandTop = mBandBottom - mBandH;
+    }
+  }
+
+  /* ------------------------------------------------------------------
      GRID / RESIZE
      ------------------------------------------------------------------ */
   function buildGrid() {
@@ -157,6 +252,30 @@
     gt = new Float32Array(count);
     gs = new Float32Array(count);
     gsize = new Float32Array(count);
+
+    if (isMobile) {
+      horizon = mBandTop;
+      bottomY = mBandBottom;
+      baseSize = Math.max(0.82, (W / cols) * 0.36);
+      let mIdx = 0;
+      for (let r = 0; r < rows; r++) {
+        const t = (r + 0.5) / rows;
+        const y = horizon + (bottomY - horizon) * Math.pow(t, 1.12);
+        const scale = 0.38 + 0.62 * Math.pow(t, 1.1);
+        const spread = 0.86 + 0.10 * t;
+        for (let c = 0; c < cols; c++) {
+          const u = (c + 0.5) / cols;
+          gx[mIdx] = W * 0.5 + (u - 0.5) * W * spread;
+          gy[mIdx] = y;
+          gu[mIdx] = u;
+          gt[mIdx] = t;
+          gs[mIdx] = scale;
+          gsize[mIdx] = baseSize * scale;
+          mIdx++;
+        }
+      }
+      return;
+    }
 
     horizon = H * 0.055;
     bottomY = H * 1.05;
@@ -190,10 +309,23 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    cols = Math.round(clamp(W / 12.5, 50, 100));
-    rows = Math.round(clamp(H / 11.5, 26, 42));
+    isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      buildTextMap();
+      measureMobileBand();
+      if (mBandH > 0) {
+        cols = Math.round(clamp(W / 4.0, 64, 168));
+        rows = Math.round(clamp(mBandH / 3.8, 18, 54));
+      } else {
+        cols = 1;
+        rows = 1;
+      }
+    } else {
+      cols = Math.round(clamp(W / 12.5, 50, 100));
+      rows = Math.round(clamp(H / 11.5, 26, 42));
+    }
     buildGrid();
-    buildTextMap();
+    if (!isMobile) buildTextMap();
     wrap.classList.add('is-ready');
 
     if (reduced) {
@@ -214,6 +346,7 @@
   function drawFrame(nowSec) {
     if (!gx || !ctx) return;
     ctx.clearRect(0, 0, W, H);
+    if (isMobile && mBandH <= 0) return;
 
     // Retire expired ripples.
     const nowMs = nowSec * 1000;
@@ -266,6 +399,34 @@
       }
 
       const h = wave + ripple;
+      if (isMobile) {
+        const lift = h * (0.9 + 8.5 * Math.pow(t, 1.2));
+        const px = x;
+        const py = yBase - lift;
+        // Smaller, horizontally compressed mirror map with gentler distortion.
+        const su = 0.5 + ((x / W) - 0.5) / MOBILE_TEXT_SCALE + wave * 0.0045 + ripple * 0.018;
+        const sv = 1 - t + wave * 0.009 + ripple * 0.026;
+        const ta = sampleText(su, sv);
+        const edge = clamp(t / 0.10, 0, 1) * clamp((1 - t) / 0.10, 0, 1);
+        const crest = clamp(0.5 + wave * 0.5, 0, 1);
+        let intensity = (0.05 + crest * 0.08) * (0.55 + 0.45 * t);
+        if (ripple > 0) intensity += ripple * 0.08;
+        if (ta > 0.015) {
+          const ink = Math.min(1, ta * 1.3);
+          intensity += ink * (0.98 + 0.20 * crest + Math.max(0, ripple) * 0.10);
+        }
+        intensity = clamp(intensity * edge, 0, 0.999);
+
+        let size = gsize[idx] * (0.84 + 0.22 * clamp(crest + ripple * 0.3, 0, 1));
+        if (ta > 0.16) size *= 1.18;
+        if (ripple > 0.08) size *= 1 + ripple * 0.08;
+        if (size < 0.66) size = 0.66;
+
+        const bi = (intensity * PALETTE_N) | 0;
+        const arr = buckets[bi < PALETTE_N ? bi : PALETTE_N - 1];
+        arr.push(px - size * 0.5, py - size * 0.5, size);
+        continue;
+      }
       const lift = h * (2.0 + 22.0 * Math.pow(t, 1.55));
       const px = x;
       const py = yBase - lift;
@@ -465,18 +626,25 @@
   resize();
 
   // Rebuild the reflection once webfonts finish loading.
+  function refreshAfterFonts() {
+    if (isMobile) {
+      // Re-measure the mobile band after webfonts settle the headline height.
+      resize();
+      return;
+    }
+    buildTextMap();
+    if (reduced) drawFrame(1.7);
+  }
   if (document.fonts && document.fonts.load) {
     try {
       document.fonts.load('900 100px "Inter Tight"').then(() => {
-        buildTextMap();
-        if (reduced) drawFrame(1.7);
+        refreshAfterFonts();
       }).catch(() => {});
     } catch (err) {}
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      buildTextMap();
-      if (reduced) drawFrame(1.7);
+      refreshAfterFonts();
     }).catch(() => {});
   }
 

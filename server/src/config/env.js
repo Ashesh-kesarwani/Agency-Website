@@ -20,6 +20,9 @@ const list = value => String(value || '')
   .map(s => s.trim())
   .filter(Boolean);
 
+// Production origin of the deployed website (always allowed in addition to CLIENT_ORIGIN).
+export const LIVE_SITE_ORIGIN = 'https://agency-website-omega-lovat.vercel.app';
+
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
@@ -34,7 +37,7 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   adminCookieName: process.env.ADMIN_COOKIE_NAME || 'fold_admin_token',
 
-  clientOrigins: list(process.env.CLIENT_ORIGIN),
+  clientOrigins: [...new Set([...list(process.env.CLIENT_ORIGIN), LIVE_SITE_ORIGIN])],
 
   adminName: process.env.ADMIN_NAME || 'FOLD Admin',
   adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),

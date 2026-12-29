@@ -140,9 +140,11 @@ test('honeypot submissions get a success response but are not stored', async () 
   assert.equal(await Enquiry.countDocuments(), before);
 });
 
-test('CORS allows configured origins only', async () => {
+test('CORS allows configured origins and the live Vercel origin only', async () => {
   const allowed = await request(app).get('/api/services').set('Origin', 'https://fold.example.com');
   assert.equal(allowed.headers['access-control-allow-origin'], 'https://fold.example.com');
+  const live = await request(app).get('/api/services').set('Origin', 'https://agency-website-omega-lovat.vercel.app');
+  assert.equal(live.headers['access-control-allow-origin'], 'https://agency-website-omega-lovat.vercel.app');
   const denied = await request(app).get('/api/services').set('Origin', 'https://evil.example.com');
   assert.equal(denied.headers['access-control-allow-origin'], undefined);
 });

@@ -1,6 +1,9 @@
-# Backend, admin dashboard, docs and source assets are not part of the static Vercel frontend.
-# The admin dashboard is served by the Express backend at /admin.
-server
-admin
+# Local dependencies, secrets, tests and docs are not needed in the deployment.
+node_modules
+server/node_modules
+.env
+server/.env
+server/.env.*
+server/tests
 templates
 README.md

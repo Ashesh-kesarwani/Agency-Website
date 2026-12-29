@@ -29,7 +29,7 @@ function corsOptions() {
   };
 }
 
-export function createApp() {
+export function createApp({ serveStatic = true } = {}) {
   const app = express();
   app.disable('x-powered-by');
   if (env.trustProxy) app.set('trust proxy', 1);
@@ -66,24 +66,26 @@ export function createApp() {
   app.use('/api/admin', adminRoutes);
   app.use('/api', notFound);
 
-  // ---------- Admin dashboard (served by the backend) ----------
-  app.use('/admin', express.static(ADMIN_DIR, { index: false, redirect: false, maxAge: env.isProd ? '1h' : 0 }));
-  app.get(['/admin', '/admin/'], (_req, res) => {
-    res.sendFile(path.join(ADMIN_DIR, 'index.html'));
-  });
+  if (serveStatic) {
+    // ---------- Admin dashboard (served by the backend) ----------
+    app.use('/admin', express.static(ADMIN_DIR, { index: false, redirect: false, maxAge: env.isProd ? '1h' : 0 }));
+    app.get(['/admin', '/admin/'], (_req, res) => {
+      res.sendFile(path.join(ADMIN_DIR, 'index.html'));
+    });
 
-  // ---------- Public frontend (explicit allow-list; never expose /server) ----------
-  app.use('/assets', express.static(path.join(PROJECT_ROOT, 'assets'), { maxAge: env.isProd ? '30d' : 0 }));
-  app.use('/css', express.static(path.join(PROJECT_ROOT, 'css'), { maxAge: env.isProd ? '1h' : 0 }));
-  app.use('/js', express.static(path.join(PROJECT_ROOT, 'js'), { maxAge: env.isProd ? '1h' : 0 }));
+    // ---------- Public frontend (explicit allow-list; never expose /server) ----------
+    app.use('/assets', express.static(path.join(PROJECT_ROOT, 'assets'), { maxAge: env.isProd ? '30d' : 0 }));
+    app.use('/css', express.static(path.join(PROJECT_ROOT, 'css'), { maxAge: env.isProd ? '1h' : 0 }));
+    app.use('/js', express.static(path.join(PROJECT_ROOT, 'js'), { maxAge: env.isProd ? '1h' : 0 }));
 
-  app.get(['/', '/index.html'], (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'index.html')));
-  app.get('/privacy.html', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'privacy.html')));
-  app.get('/terms.html', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'terms.html')));
-  app.get('/favicon.svg', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'favicon.svg')));
-  app.get('/robots.txt', (_req, res) => {
-    res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /admin\n');
-  });
+    app.get(['/', '/index.html'], (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'index.html')));
+    app.get('/privacy.html', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'privacy.html')));
+    app.get('/terms.html', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'terms.html')));
+    app.get('/favicon.svg', (_req, res) => res.sendFile(path.join(PROJECT_ROOT, 'favicon.svg')));
+    app.get('/robots.txt', (_req, res) => {
+      res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /admin\n');
+    });
+  }
 
   app.use(notFound);
   app.use(errorHandler);

@@ -37,8 +37,10 @@ Production-ready marketing website for FOLD Studio with a complete Node.js backe
 ├── privacy.html
 ├── terms.html
 ├── favicon.svg
-├── vercel.json             # Frontend deployment config for Vercel
-├── .vercelignore           # Keeps server/, admin/ and docs out of the Vercel static deployment
+├── package.json            # Root runtime deps for the Vercel serverless API
+├── api/index.js            # Vercel serverless entry -> existing Express API (no static serving)
+├── vercel.json             # Static site/admin + /api/* serverless rewrite + headers
+├── .vercelignore           # Excludes node_modules, env files, tests, templates and docs
 ├── .gitignore              # Ignores node_modules and every .env file
 ├── assets/                 # Images, fonts, icons
 ├── css/style.css           # Existing site styles + integration state helpers
@@ -485,60 +487,31 @@ End-to-end browser checks (Selenium, not required to run) verified the full flow
 
 Follow [Database setup](#database-setup--mongodb-atlas). Use a dedicated database user and restrict network access where possible. Copy the SRV URI for Render.
 
-### 2. Backend on Render
-
-1. Push the repository to GitHub/GitLab.
-2. In Render: **New → Web Service**, connect the repo.
-3. Settings:
-   - **Root Directory:** `server`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Health Check Path:** `/api/health`
-   - **Node version:** 20 or newer (e.g. add `NODE_VERSION=20` or rely on `engines`).
-4. Environment variables:
-
-   ```env
-   NODE_ENV=production
-   TRUST_PROXY=1
-   MONGO_URI=mongodb+srv://…
-   JWT_SECRET=<64+ random chars>
-   ADMIN_NAME=FOLD Admin
-   ADMIN_EMAIL=admin@your-domain.com
-   ADMIN_PASSWORD=<strong password for first boot>
-   CLIENT_ORIGIN=https://your-site.vercel.app
-   RESEND_API_KEY=re_…
-   MAIL_FROM="FOLD Studio <hello@your-domain.com>"
-   OWNER_EMAIL=hello@your-domain.com
-   SEND_VISITOR_ACK=false
-   CLOUDINARY_CLOUD_NAME=…
-   CLOUDINARY_API_KEY=…
-   CLOUDINARY_API_SECRET=…
-   CLOUDINARY_FOLDER=fold-studio
-   AUTO_SEED=false
-   ```
-
-   (Do **not** set `PORT` — Render provides it.)
-5. Deploy. On first boot the admin account is created from env. To seed initial content explicitly, either set `AUTO_SEED=true` for one deploy (only fills empty collections), or run the seed once locally/through a Render shell: `npm run seed`.
-6. Verify `https://<service>.onrender.com/api/health` returns `"status":"ok"`.
-7. Admin dashboard: `https://<service>.onrender.com/admin`.
-
-> The backend also serves the frontend and admin dashboard, so this single Render service can host the entire site if you prefer not to use Vercel. In that case set `CLIENT_ORIGIN` to your Render URL (or leave it; same-origin requests are always allowed).
-
-### 3. Frontend on Vercel (split deployment)
+### 2. Deploy on Vercel (static site + admin + serverless API)
 
 1. Import the repository in Vercel.
-2. Framework preset: **Other**; Root Directory: `.`; no build command; output is the repository root (static files). `vercel.json` adds security and cache headers, and `.vercelignore` keeps `server/`, `admin/`, `templates/` and docs out of the static deployment (the admin dashboard is served by Render at `/admin`).
-3. Before (or after) the first deploy, set the backend URL in `js/config.js`:
+2. Framework preset: **Other**; Root Directory: `.`; no build command. `vercel.json` routes `/api/*` to the serverless function (`api/index.js` -> existing Express app in API-only mode) and serves the website + `/admin` dashboard as static files. `.vercelignore` excludes `node_modules`, env files, tests, templates and docs from the deployment.
+3. Add the environment variables from `server/.env.example` in **Vercel → Project Settings → Environment Variables** (at minimum `MONGO_URI` and a 32+ character `JWT_SECRET`; add `RESEND_API_KEY`, Cloudinary keys and other values as needed). Set `NODE_ENV=production` and `TRUST_PROXY=1`.
+4. Deploy. The serverless API connects to MongoDB on cold start and bootstraps the admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if set.
+5. Seed initial content (optional): either set `AUTO_SEED=true` for one deploy (only fills empty collections), or run `cd server && npm run seed` locally with the same `MONGO_URI`.
+6. Verify:
+   - `GET https://<deployment>/api/health` returns `200` with `"db":"connected"`.
+   - Website content loads from `/api/projects`, `/api/services`, `/api/testimonials`.
+   - `/admin` loads the static admin dashboard and login works over HTTPS.
+   - Contact form submits to `/api/enquiries`.
 
-   ```js
-   window.FOLD_API_BASE = 'https://fold-studio-api.onrender.com';
-   ```
+> `js/config.js` can stay `window.FOLD_API_BASE = ''` because the frontend and `/api/*` share the same Vercel origin.
 
-4. Deploy and add the Vercel domain(s) to `CLIENT_ORIGIN` on Render, then restart/redeploy Render.
-5. Visit the Vercel URL and confirm:
-   - portfolio/services/testimonials load from the API,
-   - contact form submits and appears in the admin,
-   - `/admin` is used on the Render URL.
+### 3. Alternative: backend on Render + frontend on Vercel (split deployment)
+
+If you prefer a long-running Express server instead of Vercel Functions:
+
+1. Deploy the backend on Render with **Root Directory:** `server`, **Build Command:** `npm install`, **Start Command:** `npm start`, **Health Check Path:** `/api/health`, and the env vars from `server/.env.example` (plus `CLIENT_ORIGIN=https://your-site.vercel.app` and `TRUST_PROXY=1`).
+2. Commit and deploy the frontend to Vercel.
+3. Set `window.FOLD_API_BASE` in `js/config.js` to the Render backend URL, e.g. `https://fold-studio-api.onrender.com`.
+4. Admin dashboard then lives on the Render origin: `https://fold-studio-api.onrender.com/admin`.
+
+> The backend also serves the frontend and admin dashboard, so a single Render service can host the entire site without Vercel.
 
 ### 4. After deployment checklist
 

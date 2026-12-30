@@ -491,11 +491,11 @@ Follow [Database setup](#database-setup--mongodb-atlas). Use a dedicated databas
 
 1. Import the repository in Vercel.
 2. Framework preset: **Other**; Root Directory: `.`; no build command. `vercel.json` routes `/api/*` to the serverless function (`api/index.js` -> existing Express app in API-only mode) and serves the website + `/admin` dashboard as static files. `.vercelignore` excludes `node_modules`, env files, tests, templates and docs from the deployment.
-3. Add the environment variables from `server/.env.example` in **Vercel → Project Settings → Environment Variables** (at minimum `MONGO_URI` and a 32+ character `JWT_SECRET`; add `RESEND_API_KEY`, Cloudinary keys and other values as needed). Set `NODE_ENV=production`, `TRUST_PROXY=1`, and `CLIENT_ORIGIN=https://agency-website-omega-lovat.vercel.app` (the live origin is also allowed by default in code).
+3. Add the environment variables from `server/.env.example` in **Vercel → Project Settings → Environment Variables** (at minimum `MONGO_URI` and a 32+ character `JWT_SECRET`; add `RESEND_API_KEY`, Cloudinary keys and other values as needed). Set `NODE_ENV=production`, `TRUST_PROXY=1`, and `CLIENT_ORIGIN=https://agency-website-final-rho.vercel.app` (the live origin is also allowed by default in code).
 4. Deploy. The serverless API connects to MongoDB on cold start and bootstraps the admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if set.
 5. Seed initial content (optional): either set `AUTO_SEED=true` for one deploy (only fills empty collections), or run `cd server && npm run seed` locally with the same `MONGO_URI`.
-6. Verify on `https://agency-website-omega-lovat.vercel.app`:
-   - `GET https://agency-website-omega-lovat.vercel.app/api/health` returns `200` with `"db":"connected"`.
+6. Verify on `https://agency-website-final-rho.vercel.app`:
+   - `GET https://agency-website-final-rho.vercel.app/api/health` returns `200` with `"db":"connected"`.
    - Website content loads from `/api/projects`, `/api/services`, `/api/testimonials`.
    - `/admin` loads the static admin dashboard and login works over HTTPS.
    - Contact form submits to `/api/enquiries`.
@@ -506,7 +506,7 @@ Follow [Database setup](#database-setup--mongodb-atlas). Use a dedicated databas
 
 If you prefer a long-running Express server instead of Vercel Functions:
 
-1. Deploy the backend on Render with **Root Directory:** `server`, **Build Command:** `npm install`, **Start Command:** `npm start`, **Health Check Path:** `/api/health`, and the env vars from `server/.env.example` (plus `CLIENT_ORIGIN=https://agency-website-omega-lovat.vercel.app` and `TRUST_PROXY=1`).
+1. Deploy the backend on Render with **Root Directory:** `server`, **Build Command:** `npm install`, **Start Command:** `npm start`, **Health Check Path:** `/api/health`, and the env vars from `server/.env.example` (plus `CLIENT_ORIGIN=https://agency-website-final-rho.vercel.app` and `TRUST_PROXY=1`).
 2. Commit and deploy the frontend to Vercel.
 3. Set `window.FOLD_API_BASE` in `js/config.js` to the Render backend URL, e.g. `https://fold-studio-api.onrender.com`.
 4. Admin dashboard then lives on the Render origin: `https://fold-studio-api.onrender.com/admin`.
@@ -532,7 +532,7 @@ If you prefer a long-running Express server instead of Vercel Functions:
 | `Missing or invalid environment configuration: MONGO_URI` / `JWT_SECRET` | Copy `server/.env.example` to `server/.env` and fill in values; `JWT_SECRET` must be ≥ 32 chars. |
 | Server starts then exits with Mongo connection error | Check Atlas user/password (URL-encode special characters), Network Access IP allow-list, and that the cluster hostname is correct. |
 | `npm run seed` says collections were left untouched | Seeding only fills empty collections by design. Delete the documents/collections you want to re-seed (or edit them in `/admin`) and run again. |
-| CORS error from the Vercel frontend | Keep `https://agency-website-omega-lovat.vercel.app` (including `https://`, or a custom domain if used) in `CLIENT_ORIGIN` on Render/Vercel, and make sure `window.FOLD_API_BASE` in `js/config.js` points to the API URL for split deployments. |
+| CORS error from the Vercel frontend | Keep `https://agency-website-final-rho.vercel.app` (including `https://`, or a custom domain if used) in `CLIENT_ORIGIN` on Render/Vercel, and make sure `window.FOLD_API_BASE` in `js/config.js` points to the API URL for split deployments. |
 | Admin login succeeds but requests return 401 | Cookie is `Secure` only in production with HTTPS; ensure you are using `https://` on Render. Local HTTP dev works because `NODE_ENV=development`. Confirm `TRUST_PROXY=1` on Render. |
 | Rate-limited too quickly on Render | Set `TRUST_PROXY=1` so the real client IP is used; adjust limits in `server/src/middleware/rateLimit.js`. |
 | Enquiries save but no email arrives | Check `RESEND_API_KEY`, verified `MAIL_FROM` domain, `OWNER_EMAIL`, and the `emailStatus` in the admin enquiry detail. Resend failures never block saving. |

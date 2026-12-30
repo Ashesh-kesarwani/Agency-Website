@@ -1190,8 +1190,8 @@ if (document.fonts && document.fonts.ready) {
   const ABOUT_RED_START = 'inset(0% 50% 0% 50%)';
   const ABOUT_T = { red: 0.9, first: 0.75, step: 0.35, clip: 1, cardDur: 1.15, cardLead: 0.45, hold: 0.55 };
   const aboutMobile = () => window.matchMedia('(max-width: 768px)').matches;
-  const aboutStage = () => aboutMobile() ? 0.78 : 1;
-  const aboutCardDims = () => aboutMobile() ? { w: 60, h: 55 } : { w: 58, h: 55 };
+  const aboutStage = () => 1;
+  const aboutCardDims = () => aboutMobile() ? { w: 82, h: 58 } : { w: 58, h: 55 };
   const aboutCardStart = () => ABOUT_T.first + Math.max(0, aboutSlides.length - 1) * ABOUT_T.step + ABOUT_T.clip - 0.65;
   const aboutTotal = () => aboutCardStart() + ABOUT_T.cardDur + ABOUT_T.hold;
   const aboutReadyTime = () => aboutCardStart() + ABOUT_T.cardDur - 0.04;

@@ -29,7 +29,7 @@
   // Mobile-only reflection layout (strictly <= 768px; desktop path untouched).
   let isMobile = false;
   let mBandTop = 0, mBandBottom = 0, mBandH = 1;
-  const MOBILE_TEXT_SCALE = 0.58;
+  const MOBILE_TEXT_SCALE = 0.94;
 
   // Per-cell projection cache (CSS pixel coordinates + world u/t).
   let gx = null, gy = null, gu = null, gt = null, gs = null, gsize = null;
@@ -114,7 +114,9 @@
     else if (aspect < 2.5) lines = ['FOLD — WHERE', 'DESIGN BECOMES', 'GROWTH.'];
     else lines = ['FOLD — WHERE DESIGN', 'BECOMES GROWTH.'];
 
-    textW = Math.round(clamp(W * 0.82, 340, 1024));
+    textW = isMobile
+      ? Math.round(clamp(W * 0.94, 280, 760))
+      : Math.round(clamp(W * 0.82, 340, 1024));
     textCtx.font = '900 100px ' + FONT_STACK;
     textCtx.textAlign = 'center';
     textCtx.textBaseline = 'middle';
@@ -196,49 +198,17 @@
 
   function measureMobileBand() {
     const titleEl = hero.querySelector('.hero__title');
-    const bottomEl = hero.querySelector('.hero__bottom');
-    let topLimit = H * 0.44;
-    let botLimit = H * 0.80;
+    let titleBottom = H * 0.42;
     if (titleEl) {
-      const titleBottom = layoutTop(titleEl) + titleEl.offsetHeight;
-      if (titleBottom > 0 && titleBottom < H * 0.9) topLimit = titleBottom;
+      const bottom = layoutTop(titleEl) + titleEl.offsetHeight;
+      if (bottom > H * 0.18 && bottom < H * 0.72) titleBottom = bottom;
     }
-    if (bottomEl) {
-      // Layout offsets ignore the hero fade transform, so resizing mid-scroll
-      // still measures the real headline / actions gap.
-      const top = layoutTop(bottomEl);
-      if (top > H * 0.2 && top < H) botLimit = top;
-    }
-    const padTop = clamp(H * 0.018, 8, 18);
-    const padBot = clamp(H * 0.022, 10, 22);
-    const avail = botLimit - padBot - (topLimit + padTop);
-    if (avail <= 24) {
-      // No clear space between headline and bottom actions (e.g. short
-      // landscape) — hide the reflection rather than overlap either.
-      mBandTop = 0;
-      mBandBottom = 0;
-      mBandH = 0;
-      return;
-    }
-    // Match the rendered headline's line aspect so the mirror reads as the
-    // same text, scaled down, with a light perspective stretch for water.
-    const refW = W * MOBILE_TEXT_SCALE;
-    const aspectH = textReady && textW ? refW * (textH / textW) : refW * 0.43;
-    const idealH = aspectH * 1.1;
-    const bandH = clamp(idealH, 48, Math.min(175, avail * 0.9));
-    const center = (topLimit + padTop + botLimit - padBot) / 2;
-    mBandH = Math.max(40, bandH);
-    mBandTop = center - mBandH / 2;
-    mBandBottom = center + mBandH / 2;
-    // Never let rounding push the band above the measured headline space.
-    if (mBandTop < topLimit + padTop) {
-      mBandTop = topLimit + padTop;
-      mBandBottom = mBandTop + mBandH;
-    }
-    if (mBandBottom > botLimit - padBot) {
-      mBandBottom = Math.max(mBandTop + 32, botLimit - padBot);
-      mBandTop = mBandBottom - mBandH;
-    }
+    // Mirror the desktop treatment: the reflection fills the remaining frame
+    // all the way to the bottom edge, running behind the overlaid CTAs.
+    const padTop = clamp(H * 0.016, 8, 18);
+    mBandTop = titleBottom + padTop;
+    mBandBottom = H * 1.06;
+    mBandH = Math.max(90, mBandBottom - mBandTop);
   }
 
   /* ------------------------------------------------------------------
@@ -256,13 +226,13 @@
     if (isMobile) {
       horizon = mBandTop;
       bottomY = mBandBottom;
-      baseSize = Math.max(0.82, (W / cols) * 0.36);
+      baseSize = Math.max(1.25, (W / cols) * 0.62);
       let mIdx = 0;
       for (let r = 0; r < rows; r++) {
         const t = (r + 0.5) / rows;
-        const y = horizon + (bottomY - horizon) * Math.pow(t, 1.12);
-        const scale = 0.38 + 0.62 * Math.pow(t, 1.1);
-        const spread = 0.86 + 0.10 * t;
+        const y = horizon + (bottomY - horizon) * Math.pow(t, 1.22);
+        const scale = 0.32 + 0.68 * Math.pow(t, 1.08);
+        const spread = 0.72 + 0.36 * t;
         for (let c = 0; c < cols; c++) {
           const u = (c + 0.5) / cols;
           gx[mIdx] = W * 0.5 + (u - 0.5) * W * spread;
@@ -314,8 +284,8 @@
       buildTextMap();
       measureMobileBand();
       if (mBandH > 0) {
-        cols = Math.round(clamp(W / 4.0, 64, 168));
-        rows = Math.round(clamp(mBandH / 3.8, 18, 54));
+        cols = Math.round(clamp(W / 6.2, 44, 72));
+        rows = Math.round(clamp(mBandH / 7.4, 28, 86));
       } else {
         cols = 1;
         rows = 1;
@@ -400,27 +370,28 @@
 
       const h = wave + ripple;
       if (isMobile) {
-        const lift = h * (0.9 + 8.5 * Math.pow(t, 1.2));
+        const lift = h * (1.0 + 10.5 * Math.pow(t, 1.25));
         const px = x;
         const py = yBase - lift;
-        // Smaller, horizontally compressed mirror map with gentler distortion.
-        const su = 0.5 + ((x / W) - 0.5) / MOBILE_TEXT_SCALE + wave * 0.0045 + ripple * 0.018;
-        const sv = 1 - t + wave * 0.009 + ripple * 0.026;
+        // Full-width mirror map spanning from below the headline to the bottom
+        // edge, matching the desktop reflection's scale and perspective.
+        const su = 0.5 + ((x / W) - 0.5) / MOBILE_TEXT_SCALE + wave * 0.007 + ripple * 0.024;
+        const sv = 1 - t + wave * 0.013 + ripple * 0.034;
         const ta = sampleText(su, sv);
-        const edge = clamp(t / 0.10, 0, 1) * clamp((1 - t) / 0.10, 0, 1);
+        const edge = clamp(t / 0.055, 0, 1);
         const crest = clamp(0.5 + wave * 0.5, 0, 1);
-        let intensity = (0.05 + crest * 0.08) * (0.55 + 0.45 * t);
-        if (ripple > 0) intensity += ripple * 0.08;
+        let intensity = (0.09 + crest * 0.20) * (0.55 + 0.45 * t);
+        if (ripple > 0) intensity += ripple * 0.14;
         if (ta > 0.015) {
-          const ink = Math.min(1, ta * 1.3);
-          intensity += ink * (0.98 + 0.20 * crest + Math.max(0, ripple) * 0.10);
+          const ink = Math.min(1, ta * 1.25);
+          intensity += ink * (0.86 + 0.30 * crest + Math.max(0, ripple) * 0.12);
         }
         intensity = clamp(intensity * edge, 0, 0.999);
 
-        let size = gsize[idx] * (0.84 + 0.22 * clamp(crest + ripple * 0.3, 0, 1));
-        if (ta > 0.16) size *= 1.18;
-        if (ripple > 0.08) size *= 1 + ripple * 0.08;
-        if (size < 0.66) size = 0.66;
+        let size = gsize[idx] * (0.85 + 0.34 * clamp(crest + ripple * 0.3, 0, 1));
+        if (ta > 0.16) size *= 1.22;
+        if (ripple > 0.08) size *= 1 + ripple * 0.10;
+        if (size < 0.9) size = 0.9;
 
         const bi = (intensity * PALETTE_N) | 0;
         const arr = buckets[bi < PALETTE_N ? bi : PALETTE_N - 1];
